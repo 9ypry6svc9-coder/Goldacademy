@@ -94,14 +94,27 @@ const allLessons=units.flatMap((u,i)=>u[2].split("|").map((title,j)=>({id:i*12+j
 let done=JSON.parse(localStorage.getItem("goldDone")||"[]"),words=JSON.parse(localStorage.getItem("goldWords")||"[]"),active=1,quizScore=0,xp=Number(localStorage.getItem("goldXP")||0),streak=Number(localStorage.getItem("goldStreak")||0),lastDay=localStorage.getItem("goldLastDay")||"",gameItem=null,reviewItems=JSON.parse(localStorage.getItem("goldReview")||"[]"),storyStep=0,storyScore=0;
 const app=document.getElementById("app");
 function speak(text,rate=0.88){
- if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){alert("Thiết bị chưa hỗ trợ đọc tiếng Anh tự động. Hãy cập nhật iOS và mở bằng Safari.");return}
- const synth=window.speechSynthesis;try{synth.cancel()}catch(e){}
- const u=new SpeechSynthesisUtterance(String(text));u.lang="en-US";u.rate=rate;u.pitch=1;u.volume=1;
- const vs=synth.getVoices?synth.getVoices():[];const v=vs.find(x=>/^en-US$/i.test(x.lang))||vs.find(x=>/^en-/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
- u.onerror=e=>{const box=document.getElementById("audioStatus");if(box)box.textContent="Không phát được âm thanh ("+e.error+"). Kiểm tra âm lượng và thử tải lại trang."};
- u.onstart=()=>{const box=document.getElementById("audioStatus");if(box)box.textContent="🔊 Đang phát giọng đọc tiếng Anh…"};
- u.onend=()=>{const box=document.getElementById("audioStatus");if(box)box.textContent="✓ Đã phát xong. Con có thể nghe lại."};
- try{synth.speak(u);if(synth.paused)synth.resume()}catch(e){alert("Trình duyệt không khởi động được giọng đọc. Hãy mở trang trực tiếp trong Safari.")}
+ const status=()=>document.getElementById("audioStatus");
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(status())status().textContent="Thiết bị/trình duyệt này không hỗ trợ giọng đọc tự động. Hãy mở bằng Safari mới nhất.";else alert("Trình duyệt không hỗ trợ đọc tiếng Anh tự động.");return}
+ const synth=window.speechSynthesis;
+ // iOS Safari may return an empty voice list on first access; do not cancel
+ // the speech queue on every tap because that can silence the first utterance.
+ const speakNow=()=>{
+  try{
+   const u=new SpeechSynthesisUtterance(String(text));
+   u.lang="en-US";u.rate=rate;u.pitch=1;u.volume=1;
+   const voices=synth.getVoices?synth.getVoices():[];
+   const voice=voices.find(v=>/^en-US$/i.test(v.lang))||voices.find(v=>/^en(-|_)/i.test(v.lang));
+   if(voice)u.voice=voice;
+   u.onstart=()=>{if(status())status().textContent="🔊 Đang phát giọng đọc tiếng Anh…"};
+   u.onend=()=>{if(status())status().textContent="✓ Đã phát xong. Chạm để nghe lại."};
+   u.onerror=e=>{if(status())status().textContent="Không phát được âm thanh ("+(e.error||"lỗi giọng đọc")+"). Kiểm tra chế độ im lặng/âm lượng hoặc mở bằng Safari."};
+   synth.resume();
+   synth.speak(u);
+   if(status())status().textContent="Đang chuẩn bị giọng đọc…";
+  }catch(e){if(status())status().textContent="Không khởi động được giọng đọc: "+(e.message||"lỗi trình duyệt");}
+ };
+ try{if(synth.paused)synth.resume();speakNow();}catch(e){if(status())status().textContent="Không truy cập được bộ đọc tiếng Anh.";}
 }
 function stats(){document.getElementById("statDone").textContent=done.length;document.getElementById("statWords").textContent=words.length;document.getElementById("statStreak").textContent="🔥 "+streak;document.getElementById("bar").style.width=(done.length/96*100)+"%";document.getElementById("topProgress").textContent=done.length+" / 96 bài hoàn thành · "+xp+" XP"}
 function activeDay(){let d=new Date().toLocaleDateString("en-CA");if(lastDay!==d){let y=new Date();y.setDate(y.getDate()-1);let prev=y.toLocaleDateString("en-CA");streak=lastDay===prev?streak+1:1;lastDay=d;localStorage.setItem("goldStreak",String(streak));localStorage.setItem("goldLastDay",lastDay)}stats()}
