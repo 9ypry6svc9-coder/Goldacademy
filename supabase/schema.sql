@@ -102,7 +102,18 @@ returns boolean language sql stable security definer set search_path=public
 as $$ select exists(select 1 from public.conversation_members m where m.conversation_id=cid and m.user_id=auth.uid() and m.member_role in ('owner','moderator','teacher')) $$;
 create or replace function public.is_teacher_or_admin()
 returns boolean language sql stable security definer set search_path=public
-as $$ select exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('teacher','admin')) $$;
+as $ select exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('teacher','admin')) $;
+
+-- SECURITY DEFINER helpers avoid recursive RLS policies on class_members/profiles.
+create or replace function public.current_user_role()
+returns text language sql stable security definer set search_path=public
+as $ select p.role from public.profiles p where p.id=auth.uid() $;
+create or replace function public.is_class_teacher(cid uuid)
+returns boolean language sql stable security definer set search_path=public
+as $ select exists(select 1 from public.class_members cm where cm.class_id=cid and cm.user_id=auth.uid() and cm.member_role='teacher') $;
+create or replace function public.is_class_member(cid uuid)
+returns boolean language sql stable security definer set search_path=public
+as $ select exists(select 1 from public.class_members cm where cm.class_id=cid and cm.user_id=auth.uid()) $;
 
 -- Create a direct conversation or group and assign its creator as owner atomically.
 create or replace function public.create_conversation(p_kind text,p_title text,p_other_members uuid[] default '{}')
@@ -157,17 +168,17 @@ drop policy if exists "profiles visible to signed-in users" on public.profiles;
 drop policy if exists "users update own profile" on public.profiles;
 create policy "signed-in users can view basic profiles" on public.profiles for select to authenticated using (true);
 create policy "users edit own display name" on public.profiles for update to authenticated
-using(id=auth.uid()) with check(id=auth.uid() and role=(select p.role from public.profiles p where p.id=auth.uid()));
+using(id=auth.uid()) with check(id=auth.uid() and role=public.current_user_role());
 
 -- Classes are visible only to their members; teachers/admins create and manage classes.
 create policy "class members read classes" on public.classes for select to authenticated
-using(exists(select 1 from public.class_members cm where cm.class_id=id and cm.user_id=auth.uid()) or created_by=auth.uid());
+using(public.is_class_member(id) or created_by=auth.uid());
 create policy "teachers create classes" on public.classes for insert to authenticated
 with check(created_by=auth.uid() and public.is_teacher_or_admin());
 create policy "class creators manage classes" on public.classes for update to authenticated
 using(created_by=auth.uid() and public.is_teacher_or_admin()) with check(created_by=auth.uid() and public.is_teacher_or_admin());
 create policy "class members view roster" on public.class_members for select to authenticated
-using(user_id=auth.uid() or exists(select 1 from public.class_members own where own.class_id=public.class_members.class_id and own.user_id=auth.uid() and own.member_role='teacher'));
+using(user_id=auth.uid() or public.is_class_teacher(class_id));
 create policy "teachers manage roster" on public.class_members for all to authenticated
 using(public.is_teacher_or_admin()) with check(public.is_teacher_or_admin());
 
@@ -205,6 +216,19 @@ create policy "members report messages" on public.message_reports for insert to 
 with check(reporter_id=auth.uid() and public.is_conversation_member((select conversation_id from public.messages where id=message_id)));
 create policy "reporters and admins read reports" on public.message_reports for select to authenticated
 using(reporter_id=auth.uid() or public.is_teacher_or_admin());
+
+
+-- Explicit table privileges for Supabase API roles; RLS still decides which rows are visible.
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update on public.student_progress to authenticated;
+grant select, insert, update, delete on public.classes to authenticated;
+grant select, insert, update, delete on public.class_members to authenticated;
+grant select, insert, update on public.guardian_links to authenticated;
+grant select, insert, update, delete on public.conversations to authenticated;
+grant select, insert, update, delete on public.conversation_members to authenticated;
+grant select, insert, update on public.messages to authenticated;
+grant select, insert, update on public.message_reports to authenticated;
 
 -- Live messaging must be enabled for the messages table in Supabase Realtime settings.
 -- Do not expose service_role keys in browser code. A production child-safe launch
