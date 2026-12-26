@@ -187,11 +187,42 @@ app.innerHTML='<div class="community-hero"><span class="pill" style="background:
 
 
 let goldSupabase=null,goldUser=null;
+function goldBackupCard(){
+ try{
+  const b=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null");
+  if(!b)return "";
+  const current=(done?.length||0)+(words?.length||0)+(reviewItems?.length||0)+(Number(xp)||0);
+  const saved=(b.done?.length||0)+(b.words?.length||0)+(b.reviewItems?.length||0)+(Number(b.xp)||0);
+  if(saved<=current||saved===0)return "";
+  return '<div class="card" style="border:2px solid #e3b84e;background:#fff9e8"><b>🛟 Tìm thấy bản sao tiến độ cũ!</b><p class="muted">Bản sao lưu có '+(b.done?.length||0)+' bài, '+(b.words?.length||0)+' từ và '+(Number(b.xp)||0)+' XP. Có thể khôi phục về thiết bị này.</p><button class="btn gold" onclick="restoreGoldBackup()">Khôi phục tiến độ từ bản sao</button></div>';
+ }catch(e){return "";}
+}
+function restoreGoldBackup(){
+ try{
+  const b=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null");
+  if(!b){alert("Không tìm thấy bản sao lưu trên thiết bị này.");return;}
+  if(!confirm("Khôi phục "+(b.done?.length||0)+" bài học, "+(b.words?.length||0)+" từ và "+(Number(b.xp)||0)+" XP?"))return;
+  done=Array.isArray(b.done)?b.done:[];
+  words=Array.isArray(b.words)?b.words:[];
+  xp=Number(b.xp)||0;streak=Number(b.streak)||0;lastDay=b.lastDay||"";
+  reviewItems=Array.isArray(b.reviewItems)?b.reviewItems:[];
+  localStorage.setItem("goldDone",JSON.stringify(done));
+  localStorage.setItem("goldWords",JSON.stringify(words));
+  localStorage.setItem("goldXP",String(xp));
+  localStorage.setItem("goldStreak",String(streak));
+  localStorage.setItem("goldLastDay",lastDay);
+  localStorage.setItem("goldReview",JSON.stringify(reviewItems));
+  stats();course();accountPanel();
+  if(goldUser)goldSyncProgress();
+  alert("Đã khôi phục bản sao tiến độ trên thiết bị này.");
+ }catch(e){alert("Không thể khôi phục bản sao: "+e.message);}
+}
 function accountPanel(){
  const el=document.getElementById("accountPanel");if(!el)return;
- if(!goldSupabase){el.innerHTML='<div class="card"><b>☁️ Tài khoản Gold</b><p class="muted">Không tải được thư viện kết nối. Hãy tải lại trang khi có Internet.</p></div>';return;}
- if(goldUser){el.innerHTML='<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b>☁️ Gold Cloud</b><div class="muted">Đã đăng nhập: '+esc(goldUser.email||"Học viên")+'</div><div class="muted" id="cloudStatus">Đang đồng bộ dữ liệu…</div></div><button class="btn light" onclick="goldSignOut()">Đăng xuất</button></div>';return;}
- el.innerHTML='<div class="card"><span class="pill">GOLD CLOUD ACCOUNT</span><h3>☁️ Tài khoản & đồng bộ</h3><p class="muted">Đăng nhập để lưu tiến độ học tập trên tài khoản của con. Tài khoản đăng ký mới mặc định là học sinh.</p><label class="muted">Tên hiển thị (chỉ dùng khi đăng ký)</label><input class="field" id="goldDisplayName" autocomplete="name" placeholder="Tên học sinh"><label class="muted">Email</label><input class="field" id="goldEmail" type="email" autocomplete="email" placeholder="Email"><label class="muted">Mật khẩu</label><input class="field" id="goldPassword" type="password" autocomplete="current-password" placeholder="Ít nhất 8 ký tự"><div class="row" style="margin-top:10px"><button class="btn" onclick="goldAuth(true)">Tạo tài khoản</button><button class="btn light" onclick="goldAuth(false)">Đăng nhập</button></div><p id="goldAuthStatus" class="muted" aria-live="polite">Chưa đăng nhập. Tiến độ hiện tại vẫn được lưu trên thiết bị này.</p></div>';
+ const recovery=goldBackupCard();
+ if(!goldSupabase){el.innerHTML=recovery+'<div class="card"><b>☁️ Tài khoản Gold</b><p class="muted">Không tải được thư viện kết nối. Hãy tải lại trang khi có Internet.</p></div>';return;}
+ if(goldUser){el.innerHTML=recovery+'<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b>☁️ Gold Cloud</b><div class="muted">Đã đăng nhập: '+esc(goldUser.email||"Học viên")+'</div><div class="muted" id="cloudStatus">Đang đồng bộ dữ liệu…</div></div><button class="btn light" onclick="goldSignOut()">Đăng xuất</button></div>';return;}
+ el.innerHTML=recovery+'<div class="card"><span class="pill">GOLD CLOUD ACCOUNT</span><h3>☁️ Tài khoản & đồng bộ</h3><p class="muted">Đăng nhập để lưu tiến độ học tập trên tài khoản của con. Tài khoản đăng ký mới mặc định là học sinh.</p><label class="muted">Tên hiển thị (chỉ dùng khi đăng ký)</label><input class="field" id="goldDisplayName" autocomplete="name" placeholder="Tên học sinh"><label class="muted">Email</label><input class="field" id="goldEmail" type="email" autocomplete="email" placeholder="Email"><label class="muted">Mật khẩu</label><input class="field" id="goldPassword" type="password" autocomplete="current-password" placeholder="Ít nhất 8 ký tự"><div class="row" style="margin-top:10px"><button class="btn" onclick="goldAuth(true)">Tạo tài khoản</button><button class="btn light" onclick="goldAuth(false)">Đăng nhập</button></div><p id="goldAuthStatus" class="muted" aria-live="polite">Chưa đăng nhập. Tiến độ hiện tại vẫn được lưu trên thiết bị này.</p></div>';
 }
 function goldStatus(t){const el=document.getElementById("goldAuthStatus")||document.getElementById("cloudStatus");if(el)el.textContent=t;}
 async function goldAuth(signUp){
