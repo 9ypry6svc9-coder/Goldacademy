@@ -167,7 +167,7 @@ with check(created_by=auth.uid() and public.is_teacher_or_admin());
 create policy "class creators manage classes" on public.classes for update to authenticated
 using(created_by=auth.uid() and public.is_teacher_or_admin()) with check(created_by=auth.uid() and public.is_teacher_or_admin());
 create policy "class members view roster" on public.class_members for select to authenticated
-using(user_id=auth.uid() or exists(select 1 from public.class_members own where own.class_id=class_id and own.user_id=auth.uid() and own.member_role='teacher'));
+using(user_id=auth.uid() or exists(select 1 from public.class_members own where own.class_id=public.class_members.class_id and own.user_id=auth.uid() and own.member_role='teacher'));
 create policy "teachers manage roster" on public.class_members for all to authenticated
 using(public.is_teacher_or_admin()) with check(public.is_teacher_or_admin());
 
@@ -181,7 +181,7 @@ using(guardian_id=auth.uid()) with check(guardian_id=auth.uid());
 create policy "students and authorized adults read progress" on public.student_progress for select to authenticated
 using(user_id=auth.uid()
  or exists(select 1 from public.guardian_links g where g.student_id=user_id and g.guardian_id=auth.uid() and g.status='active')
- or exists(select 1 from public.class_members cm where cm.user_id=user_id and cm.member_role='student'
+ or exists(select 1 from public.class_members cm where cm.user_id=public.student_progress.user_id and cm.member_role='student'
    and cm.class_id in (select mine.class_id from public.class_members mine where mine.user_id=auth.uid() and mine.member_role='teacher')));
 create policy "students update own progress" on public.student_progress for insert to authenticated with check(user_id=auth.uid());
 create policy "students edit own progress" on public.student_progress for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
