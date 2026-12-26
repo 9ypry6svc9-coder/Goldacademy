@@ -58,12 +58,35 @@ create policy "signed-in users create conversations" on public.conversations for
 create policy "group managers update conversations" on public.conversations for update to authenticated using (public.can_moderate_conversation(id)) with check (public.can_moderate_conversation(id));
 
 create policy "members see participant list" on public.conversation_members for select to authenticated using (public.is_conversation_member(conversation_id));
-create policy "conversation managers add members" on public.conversation_members for insert to authenticated with check (public.can_moderate_conversation(conversation_id) or user_id=auth.uid());
+create policy "conversation managers add members" on public.conversation_members for insert to authenticated with check ((public.can_moderate_conversation(conversation_id) and member_role in ('moderator','teacher','member')) or (user_id=auth.uid() and member_role='member'));
 create policy "conversation managers remove members" on public.conversation_members for delete to authenticated using (public.can_moderate_conversation(conversation_id) or user_id=auth.uid());
 
 create policy "members read messages" on public.messages for select to authenticated using (public.is_conversation_member(conversation_id));
 create policy "members send as themselves" on public.messages for insert to authenticated with check (sender_id=auth.uid() and public.is_conversation_member(conversation_id));
 create policy "sender or moderator edits messages" on public.messages for update to authenticated using (sender_id=auth.uid() or public.can_moderate_conversation(conversation_id)) with check (sender_id=auth.uid() or public.can_moderate_conversation(conversation_id));
+
+
+-- Create a conversation and establish its owner in one trusted database operation.
+-- The owner role cannot be self-assigned through the table's direct insert policy.
+create or replace function public.create_conversation(p_kind text,p_title text,p_other_members uuid[] default '{}')
+returns uuid language plpgsql security definer set search_path=public
+as $
+declare new_id uuid; other_count integer;
+begin
+  if auth.uid() is null then raise exception 'Authentication required'; end if;
+  if p_kind not in ('direct','group') then raise exception 'Invalid conversation type'; end if;
+  if p_kind='group' and coalesce(length(trim(p_title)),0)=0 then raise exception 'Group title required'; end if;
+  if p_kind='direct' and coalesce(array_length(p_other_members,1),0)<>1 then raise exception 'A direct chat needs exactly one other participant'; end if;
+  if auth.uid() = any(coalesce(p_other_members,'{}'::uuid[])) then raise exception 'Cannot add yourself twice'; end if;
+  select count(*) into other_count from public.profiles where id=any(coalesce(p_other_members,'{}'::uuid[]));
+  if other_count <> coalesce(array_length(p_other_members,1),0) then raise exception 'Unknown participant'; end if;
+  insert into public.conversations(kind,title,created_by) values(p_kind,case when p_kind='group' then p_title else null end,auth.uid()) returning id into new_id;
+  insert into public.conversation_members(conversation_id,user_id,member_role) values(new_id,auth.uid(),'owner');
+  insert into public.conversation_members(conversation_id,user_id,member_role)
+    select new_id, unnest(coalesce(p_other_members,'{}'::uuid[])), 'member';
+  return new_id;
+end; $;
+grant execute on function public.create_conversation(text,text,uuid[]) to authenticated;
 
 -- IMPORTANT:
 -- This is a starter schema, not a complete child-safety/moderation system.
