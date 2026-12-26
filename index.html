@@ -116,7 +116,33 @@ function speak(text,rate=0.88){
  };
  try{if(synth.paused)synth.resume();speakNow();}catch(e){if(status())status().textContent="Không truy cập được bộ đọc tiếng Anh.";}
 }
-function stats(){document.getElementById("statDone").textContent=done.length;document.getElementById("statWords").textContent=words.length;document.getElementById("statStreak").textContent="🔥 "+streak;document.getElementById("bar").style.width=(done.length/96*100)+"%";document.getElementById("topProgress").textContent=done.length+" / 96 bài hoàn thành · "+xp+" XP"}
+function goldSnapshot(){
+ // Keep a second, non-destructive local copy. Never replace a richer snapshot with empty data.
+ try{
+  const snap={done,words,xp,streak,lastDay,reviewItems,savedAt:new Date().toISOString()};
+  const old=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null");
+  const score=x=>(x?.done?.length||0)+(x?.words?.length||0)+(x?.reviewItems?.length||0)+(Number(x?.xp)||0);
+  if(score(snap)>0 && (!old || score(snap)>=score(old)))localStorage.setItem("goldSafetyBackup",JSON.stringify(snap));
+ }catch(e){console.warn("Gold safety snapshot:",e)}
+}
+function goldMergeProgress(cloud){
+ const local={done,words,xp,streak,lastDay,reviewItems};
+ const union=(a,b,key)=>{const m=new Map();[...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])].forEach(v=>m.set(key(v),v));return [...m.values()]};
+ done=[...new Set([...local.done,...(cloud.completed_lessons||[])])].sort((a,b)=>a-b);
+ words=union(local.words,cloud.words,(v)=>typeof v==="string"?v:JSON.stringify(v));
+ reviewItems=union(local.reviewItems,cloud.review_items,(v)=>v?.term||JSON.stringify(v));
+ xp=Math.max(Number(local.xp)||0,Number(cloud.xp)||0);
+ streak=Math.max(Number(local.streak)||0,Number(cloud.streak)||0);
+ lastDay=local.lastDay||"";
+ localStorage.setItem("goldDone",JSON.stringify(done));
+ localStorage.setItem("goldWords",JSON.stringify(words));
+ localStorage.setItem("goldXP",String(xp));
+ localStorage.setItem("goldStreak",String(streak));
+ localStorage.setItem("goldLastDay",lastDay);
+ localStorage.setItem("goldReview",JSON.stringify(reviewItems));
+ goldSnapshot();
+}
+function stats(){goldSnapshot();document.getElementById("statDone").textContent=done.length;document.getElementById("statWords").textContent=words.length;document.getElementById("statStreak").textContent="🔥 "+streak;document.getElementById("bar").style.width=(done.length/96*100)+"%";document.getElementById("topProgress").textContent=done.length+" / 96 bài hoàn thành · "+xp+" XP"}
 function activeDay(){let d=new Date().toLocaleDateString("en-CA");if(lastDay!==d){let y=new Date();y.setDate(y.getDate()-1);let prev=y.toLocaleDateString("en-CA");streak=lastDay===prev?streak+1:1;lastDay=d;localStorage.setItem("goldStreak",String(streak));localStorage.setItem("goldLastDay",lastDay)}stats()}
 function awardXP(n){xp+=n;localStorage.setItem("goldXP",String(xp));activeDay();goldSyncProgress()}
 function gamePage(){activeDay();let pool=Object.entries(vocab).flatMap(([topic,arr])=>arr.map(w=>({en:w[0],vi:w[1],topic})));let item=pool[Math.floor(Math.random()*pool.length)];let wrong=pool.filter(x=>x.vi!==item.vi).sort(()=>Math.random()-.5).slice(0,3);let opts=[item,...wrong].sort(()=>Math.random()-.5);gameItem=item;app.innerHTML='<div class="card"><span class="pill">GOLD PLAYGROUND</span><h2>🎮 Học mà chơi – Chơi mà học</h2><p>Chào mừng chiến binh Gold! Mỗi câu đúng giúp con tích lũy XP. Học đều mỗi ngày để giữ chuỗi ngày học nhé.</p><div class="bigword">'+xp+' XP ⭐</div><p class="muted">Chuỗi học liên tiếp: '+streak+' ngày</p></div><div class="card"><span class="pill">WORD QUEST · NHIỆM VỤ TỪ VỰNG</span><h3>Chọn nghĩa đúng của từ:</h3><div class="bigword">'+esc(item.en)+'</div>'+opts.map((o,i)=>'<button class="answer" onclick="gameAnswer(this,'+(o.vi===item.vi)+','+JSON.stringify(item.en)+','+JSON.stringify(item.vi)+')">'+String.fromCharCode(65+i)+'. '+esc(o.vi)+'</button>').join("")+'<div id="gameFeedback"></div><button class="btn light" onclick="gamePage()">🔄 Từ tiếp theo</button></div><div class="card"><h3>🎯 Nhiệm vụ mỗi ngày</h3><p>⭐ Học ít nhất 1 bài: nhận 30 XP khi hoàn thành bài học.</p><p>📚 Luyện từ mới: nhấn nghe từ vựng trong bài học.</p><p>🔥 Duy trì chuỗi học: ghé lớp mỗi ngày.</p><p class="muted">XP và chuỗi học được lưu trên thiết bị này.</p></div><div class="card"><h3>🏅 Cửa hàng huy hiệu</h3><p>'+(xp>=50?"🥉 Huy hiệu Khởi động – đã mở khóa!":"🔒 Huy hiệu Khởi động – cần 50 XP")+'</p><p>'+(xp>=200?"🥈 Huy hiệu Chăm chỉ – đã mở khóa!":"🔒 Huy hiệu Chăm chỉ – cần 200 XP")+'</p><p>'+(xp>=500?"🥇 Huy hiệu Siêu sao – đã mở khóa!":"🔒 Huy hiệu Siêu sao – cần 500 XP")+'</p></div>'}
@@ -176,7 +202,7 @@ async function goldAuth(signUp){
   const result=signUp?await goldSupabase.auth.signUp({email,password,options:{data:{display_name:name}}}):await goldSupabase.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   if(signUp&&!result.data.session){goldStatus("Đã tạo yêu cầu đăng ký. Hãy mở email để xác nhận tài khoản, sau đó quay lại đăng nhập.");return;}
-  goldUser=result.data.user;accountPanel();await goldSyncProgress();
+  goldUser=result.data.user;accountPanel();await goldLoadProgress();
  }catch(e){goldStatus("Chưa thành công: "+(e.message||"Lỗi kết nối"));}
 }
 async function goldSignOut(){await goldSupabase.auth.signOut();goldUser=null;accountPanel();}
@@ -195,12 +221,14 @@ async function goldLoadProgress(){
   const {data,error}=await goldSupabase.from("student_progress").select("*").eq("user_id",goldUser.id).maybeSingle();
   if(error)throw error;
   if(data){
-   done=Array.isArray(data.completed_lessons)?data.completed_lessons:[];
-   xp=Number(data.xp)||0;streak=Number(data.streak)||0;
-   words=Array.isArray(data.words)?data.words:[];
-   reviewItems=Array.isArray(data.review_items)?data.review_items:[];
-   localStorage.setItem("goldDone",JSON.stringify(done));localStorage.setItem("goldXP",String(xp));localStorage.setItem("goldStreak",String(streak));localStorage.setItem("goldWords",JSON.stringify(words));localStorage.setItem("goldReview",JSON.stringify(reviewItems));
-  }else await goldSyncProgress();
+   // Merge cloud with this device instead of blindly overwriting local progress.
+   // This prevents an empty/new cloud row from erasing older lessons and XP.
+   goldMergeProgress(data);
+   await goldSyncProgress();
+  }else{
+   goldSnapshot();
+   await goldSyncProgress();
+  }
   stats();course();accountPanel();
  }catch(e){goldStatus("Đăng nhập được nhưng chưa tải được tiến độ: "+e.message);}
 }
