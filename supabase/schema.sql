@@ -102,18 +102,18 @@ returns boolean language sql stable security definer set search_path=public
 as $$ select exists(select 1 from public.conversation_members m where m.conversation_id=cid and m.user_id=auth.uid() and m.member_role in ('owner','moderator','teacher')) $$;
 create or replace function public.is_teacher_or_admin()
 returns boolean language sql stable security definer set search_path=public
-as $ select exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('teacher','admin')) $;
+as $func$ select exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('teacher','admin')) $func$;
 
 -- SECURITY DEFINER helpers avoid recursive RLS policies on class_members/profiles.
 create or replace function public.current_user_role()
 returns text language sql stable security definer set search_path=public
-as $ select p.role from public.profiles p where p.id=auth.uid() $;
+as $func$ select p.role from public.profiles p where p.id=auth.uid() $func$;
 create or replace function public.is_class_teacher(cid uuid)
 returns boolean language sql stable security definer set search_path=public
-as $ select exists(select 1 from public.class_members cm where cm.class_id=cid and cm.user_id=auth.uid() and cm.member_role='teacher') $;
+as $func$ select exists(select 1 from public.class_members cm where cm.class_id=cid and cm.user_id=auth.uid() and cm.member_role='teacher') $func$;
 create or replace function public.is_class_member(cid uuid)
 returns boolean language sql stable security definer set search_path=public
-as $ select exists(select 1 from public.class_members cm where cm.class_id=cid and cm.user_id=auth.uid()) $;
+as $func$ select exists(select 1 from public.class_members cm where cm.class_id=cid and cm.user_id=auth.uid()) $func$;
 
 -- Create a direct conversation or group and assign its creator as owner atomically.
 create or replace function public.create_conversation(p_kind text,p_title text,p_other_members uuid[] default '{}')
