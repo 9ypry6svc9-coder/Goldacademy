@@ -184,3 +184,31 @@ test('English Runner action game opens with touch controls and canvas', async ({
   await page.locator('#runnerJump').click();
   expect(errors).toEqual([]);
 });
+
+
+test('visual vocabulary arcade offers picture, listening, spelling, odd-one-out and memory games', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('#featureGrid [data-game]').click();
+
+  await page.locator('[data-visual="picture"]').click();
+  await expect(page.locator('#visualGame')).toContainText('What is this?');
+  await expect(page.locator('#visualGame [data-picture]')).toHaveCount(4);
+
+  await page.locator('[data-visual="listenpic"]').click();
+  await expect(page.locator('#playVisualWord')).toBeVisible();
+  await expect(page.locator('#visualGame [data-picture]')).toHaveCount(4);
+
+  await page.locator('[data-visual="spell"]').click();
+  await expect(page.locator('#spellAnswer')).toBeVisible();
+  await expect(page.locator('#checkSpelling')).toBeVisible();
+
+  await page.locator('[data-visual="odd"]').click();
+  await expect(page.locator('#visualGame [data-odd]')).toHaveCount(4);
+
+  await page.locator('[data-visual="memory"]').click();
+  await expect(page.locator('#visualGame [data-memory]')).toHaveCount(8);
+  expect(errors).toEqual([]);
+});
