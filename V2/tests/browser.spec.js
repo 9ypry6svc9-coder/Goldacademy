@@ -140,7 +140,7 @@ test('all primary navigation and practice controls have working outcomes', async
   await page.locator('#moduleBack').click();
   await page.locator('#featureGrid [data-module="7"]').click();
   await page.locator('[data-writing-prompt="3"]').click();
-  await expect(page.locator('#writingDraft')).toContainText('Write your opinion');
+  await expect(page.locator('#writingDraft')).toHaveValue(/Write your opinion/);
   await page.locator('#writingDraft').fill('I think learning English is useful because it connects people.');
   await page.locator('#saveWritingDraft').click();
   await expect(page.locator('#writingPromptStatus')).toContainText('Đã lưu bài viết');
@@ -154,4 +154,18 @@ test('all primary navigation and practice controls have working outcomes', async
   const correct = await grammarCard.getAttribute('data-correct-answer');
   await grammarCard.locator('[data-grammar="' + correct + '"]').click();
   await expect(page.locator('#grammarFeedback')).toContainText('Correct');
+});
+
+test('all ten learning-zone cards open their own content without runtime errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  for (let i = 0; i < 10; i++) {
+    await page.locator('#featureGrid [data-module="' + i + '"]').click();
+    await expect(page.locator('#moduleView')).toHaveClass(/active/);
+    await expect(page.locator('#moduleContent h2')).toContainText(['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode'][i]);
+    await page.locator('#moduleBack').click();
+    await expect(page.locator('#homeView')).toHaveClass(/active/);
+  }
+  expect(errors).toEqual([]);
 });
