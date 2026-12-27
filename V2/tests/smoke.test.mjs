@@ -216,4 +216,3 @@ test('every grammar question has valid choices and a correct answer index', () =
     }
   }
 });
-});
