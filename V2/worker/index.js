@@ -8,10 +8,10 @@ const MAX_REQUESTS = 20;
 const buckets = new Map();
 
 function corsHeaders(origin, env) {
-  const allowed = env.ALLOWED_ORIGIN || "*";
-  const permitted = allowed === "*" || origin === allowed;
+  const allowed = env.ALLOWED_ORIGIN || "null";
+  const permitted = origin === allowed;
   return {
-    "Access-Control-Allow-Origin": permitted ? (allowed === "*" ? "*" : allowed) : "null",
+    "Access-Control-Allow-Origin": permitted ? allowed : "null",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin"
@@ -29,7 +29,7 @@ function allowedByRateLimit(ip) {
   const now = Date.now();
   const entry = buckets.get(ip);
   if (!entry || now - entry.start >= WINDOW_MS) {
-    buckets.set(ip, { start: now, count: 1 });
+    if (buckets.size > 3000) { for (const [key, value] of buckets) if (now - value.start >= WINDOW_MS) buckets.delete(key); }\n    buckets.set(ip, { start: now, count: 1 });
     return true;
   }
   entry.count += 1;
@@ -58,7 +58,7 @@ export default {
     if (env.ALLOWED_ORIGIN && origin !== env.ALLOWED_ORIGIN) {
       return json({ error: "Origin not allowed." }, 403, origin, env);
     }
-    if (!env.OPENAI_API_KEY) return json({ error: "Server is missing OPENAI_API_KEY secret." }, 503, origin, env);
+    if (!env.ALLOWED_ORIGIN) return json({ error: "Server is missing ALLOWED_ORIGIN configuration." }, 503, origin, env);\n    if (!env.OPENAI_API_KEY) return json({ error: "Server is missing OPENAI_API_KEY secret." }, 503, origin, env);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (!allowedByRateLimit(ip)) return json({ error: "Bạn gửi quá nhanh. Vui lòng đợi một phút rồi thử lại." }, 429, origin, env);
