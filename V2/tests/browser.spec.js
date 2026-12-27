@@ -122,13 +122,23 @@ test('reading, listening and grammar zones use the selected lesson material', as
   await expect(page.locator('#moduleContent [data-correct-answer]')).toBeVisible();
 });
 
-test('all primary navigation and practice controls have working outcomes', async ({ page }) => {
+test('review contains only vocabulary from completed lessons and practice controls work', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('goldEnglishAcademyV2', JSON.stringify({
+      version: 2, xp: 80, streak: 1, lastStudyDate: '', completed: ['L1-01'],
+      daily: { date: '', done: false }, quest: { date: '', done: [] },
+      gameStats: { wins: 0, correct: 0 }, review: [], notes: {},
+      createdAt: new Date().toISOString()
+    }));
+  });
   await page.goto('/');
   await page.locator('[data-nav="review"]').click();
   await expect(page.locator('#reviewView')).toHaveClass(/active/);
-  await expect(page.locator('#reviewContent [data-global-review]')).toHaveCount(60);
-  await page.locator('#reviewContent [data-global-review="0"]').click();
-  await expect(page.locator('#globalReviewMeaning0')).not.toContainText('Chạm để xem nghĩa');
+  await expect(page.locator('#reviewContent [data-review-known]')).toHaveCount(5);
+  await expect(page.locator('#reviewContent')).toContainText('Cấp 1 · Bài 1');
+  await page.locator('#reviewContent [data-review-known="0"]').click();
+  await expect(page.locator('#reviewContent')).toContainText('từ đến hạn ôn');
+  await expect(page.locator('#reviewContent [data-review-again]')).toHaveCount(5);
   await page.locator('[data-nav="profile"]').click();
   await expect(page.locator('#badges')).toBeVisible();
   await page.locator('[data-nav="home"]').click();
