@@ -5,7 +5,7 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 ## Implemented foundation
 - Mobile-first responsive dashboard and 8 × 12 lesson navigation (96 lesson slots).
 - Interactive entry points for all ten learning zones.
-- Level 1 and Level 2: 24 distinct lesson vocabulary sets, reading passages, and grammar checks (12 per level).
+- Level 1, Level 2, and Level 3: 36 distinct lesson vocabulary sets, reading passages, and grammar checks (12 per level).
 - Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
 - XP, daily mission, streak, badges, and lesson completion.
 - Lesson notes persisted locally and included in JSON backup/restore.
@@ -14,7 +14,7 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - AI Teacher clearly identifies that a live AI connection is not configured yet.
 
 ## Known limitations
-- Levels 3–8 currently have lesson titles and navigation slots; their lesson-specific vocabulary, reading passages, and grammar checks still need authoring. Level 2 now has its own 12 lesson-specific sets of each.
+- Levels 4–8 currently have lesson titles and navigation slots; their lesson-specific vocabulary, reading passages, and grammar checks still need authoring. Level 2 now has its own 12 lesson-specific sets of each.
 - Learning-zone prototypes are interactive but still need complete curriculum depth and assessment.
 - Cloud sync, authentication, conflict-safe cross-device merge, and live AI Teacher are not implemented.
 - Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
