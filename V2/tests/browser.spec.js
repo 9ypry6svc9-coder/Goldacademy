@@ -253,11 +253,14 @@ test('three-lesson checkpoint milestones unlock only after their lessons are com
   await page.locator('#levelGrid .level').first().click();
   await expect(page.locator('[data-open-checkpoint="3"]')).toBeDisabled();
   await expect(page.locator('[data-open-checkpoint="6"]')).toBeDisabled();
-  await page.evaluate(() => {
-    const key='goldEnglishAcademyV2'; const d=JSON.parse(localStorage.getItem(key));
-    d.completed.push('L1-03'); localStorage.setItem(key,JSON.stringify(d));
-  });
-  await page.reload();
+  await page.locator('[data-lesson="2"]').click();
+  const answers = page.locator('#lessonContent [data-answer]');
+  for (let i = 0; i < await answers.count(); i++) {
+    await answers.nth(i).click();
+    if (await page.locator('#quizFeedback').innerText().then(t => t.includes('Chính xác!'))) break;
+  }
+  await page.locator('#completeBtn').click();
+  await page.locator('#backBtn').click();
   await page.locator('#levelGrid .level').first().click();
   await expect(page.locator('[data-open-checkpoint="3"]')).toBeEnabled();
   await expect(page.locator('[data-open-checkpoint="6"]')).toBeDisabled();
