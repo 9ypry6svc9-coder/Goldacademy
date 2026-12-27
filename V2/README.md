@@ -9,9 +9,10 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
 - Lesson-specific Listening Lab reads the current lesson passage aloud with playback, pause/resume, stop, adjustable speed (0.75×–1.1×), and a hide/show transcript.
 - Level Assessment provides eight level-specific final exams with listening, reading, grammar, vocabulary, speaking, and writing sections; 100-point scoring; self-assessment rubrics for speaking/writing; printable candidate paper and teacher listening script; local result history and pass-gated level progression.
-- Adaptive six-skill learner profile combining the latest diagnostic and final-assessment scores; a 12-question diagnostic measures listening, reading, grammar, and vocabulary, while speaking/writing are explicitly self-rated. The planner recommends two priority skills and links directly to practice modules.
+- Adaptive six-skill learner profile combining the latest diagnostic and final-assessment scores;
+- Student Intelligence dashboard: foreground-visible study session estimates, weekly and six-month time summaries, skill profile, repeated grammar mistakes, vocabulary meaning-view history, inactivity prompts, and printable/PDF learning report. Historical time before this feature is not backfilled or guessed. a 12-question diagnostic measures listening, reading, grammar, and vocabulary, while speaking/writing are explicitly self-rated. The planner recommends two priority skills and links directly to practice modules.
 - XP, daily mission, streak, badges, and lesson completion.
-- Lesson notes, diagnostic history, and assessment history persisted locally and included in JSON backup/restore.
+- Lesson notes, diagnostic history, assessment history, study sessions, grammar mistakes, and vocabulary view events persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
 - Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
 - AI Teacher Smart Tutor: on-device practice mode plus an optional secure Cloudflare Worker proxy to the OpenAI Responses API; live chat, level-aware teaching instructions, Vietnamese grammar explanations, optional browser speech input, text-to-speech, and priority-skill context from the learner profile. API keys stay server-side.
