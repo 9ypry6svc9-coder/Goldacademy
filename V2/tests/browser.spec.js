@@ -77,3 +77,31 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     await expect(page.locator('#grammarFeedback')).toContainText('Correct');
   });
 });
+
+
+test('adaptive Learning Path diagnostic records six-skill profile and recommendations', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await page.goto('/');
+  await page.locator('#featureGrid [data-module="10"]').click();
+  await expect(page.locator('#moduleContent h2')).toContainText('Learning Path');
+  await expect(page.locator('#diagnosticQuestions .question')).toHaveCount(12);
+  await page.locator('#diagnosticPlay').click();
+  const answers = [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0];
+  for (let i = 0; i < answers.length; i++) {
+    await page.locator('input[name="diag' + i + '"][value="' + answers[i] + '"]').check();
+  }
+  await page.locator('#diagSpeaking').selectOption('4');
+  await page.locator('#diagWriting').selectOption('3');
+  await page.locator('#submitDiagnostic').click();
+  await expect(page.locator('#diagnosticFeedback')).toContainText('Đã lưu kết quả');
+  await expect(page.locator('#learningSkillBars')).toContainText('100/100');
+  await expect(page.locator('#learningRecommendations')).toContainText('Writing');
+  await page.locator('[data-nav="profile"]').click();
+  await expect(page.locator('#skillOverview')).toContainText('Listening');
+  await expect(page.locator('#skillOverview')).toContainText('Speaking');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('goldEnglishAcademyV2')));
+  expect(stored.skillChecks).toHaveLength(1);
+  expect(stored.skillChecks[0].sections.writing).toBe(60);
+  expect(pageErrors).toEqual([]);
+});
