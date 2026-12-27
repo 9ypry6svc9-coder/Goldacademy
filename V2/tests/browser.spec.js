@@ -41,6 +41,7 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     await expect(page.locator('#writing')).toHaveValue('My name is Alex.');
     await expect(page.locator('#reflection')).toHaveValue('I learned new words.');
 
+    await page.locator('#exportBtn').scrollIntoViewIfNeeded();
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#exportBtn').click();
     const download = await downloadPromise;
