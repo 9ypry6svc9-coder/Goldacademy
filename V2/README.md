@@ -5,7 +5,7 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 ## Implemented foundation
 - Mobile-first responsive dashboard and 8 × 12 lesson navigation (96 lesson slots).
 - Interactive entry points for all ten learning zones.
-- Levels 1–8: all 96 lessons have authored content, each with five vocabulary items, a distinct reading passage, and a grammar check (600 vocabulary items total).
+- Levels 1–8: all 96 lessons have authored content, each with five vocabulary items, a distinct reading passage, and a grammar check (480 vocabulary items total).
 - Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
 - XP, daily mission, streak, badges, and lesson completion.
 - Lesson notes persisted locally and included in JSON backup/restore.
