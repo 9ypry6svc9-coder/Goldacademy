@@ -2,24 +2,37 @@
 
 V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `/V2`. The legacy root application is not modified.
 
-## Foundation scope
-- Mobile-first responsive learning dashboard.
-- 8 levels × 12 lesson slots (96 total).
-- Lesson flow with reading, listening, vocabulary, grammar, speaking/writing reflection.
-- XP, streak, daily mission, badges, and lesson completion.
-- V2-only localStorage namespace and JSON export/import.
-- Separate PWA manifest and service worker cache namespace.
-- No fabricated pronunciation score; speech recognition is not claimed as implemented.
+## Implemented foundation
+- Mobile-first responsive dashboard and 8 × 12 lesson navigation (96 lesson slots).
+- Interactive entry points for all ten learning zones.
+- Level 1: 12 distinct lesson vocabulary sets, reading passages, and grammar checks.
+- Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
+- XP, daily mission, streak, badges, and lesson completion.
+- Lesson notes persisted locally and included in JSON backup/restore.
+- V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
+- Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
+- AI Teacher clearly identifies that a live AI connection is not configured yet.
 
-## Current limitations
-- Curriculum content is a starter scaffold, not yet a fully authored 90-minute course for all 96 lessons.
-- Cloud sync, authentication, robust cross-device conflict handling, AI Teacher, and complete Story Mode are not implemented.
-- Automated and real-device acceptance tests are still required.
+## Known limitations
+- Levels 2–8 currently have lesson titles and navigation slots; their full 90-minute content is not yet authored.
+- Learning-zone prototypes are interactive but still need complete curriculum depth and assessment.
+- Cloud sync, authentication, conflict-safe cross-device merge, and live AI Teacher are not implemented.
+- Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
+- Deployment to a public preview URL has not been completed.
 
-## Test checklist
+## Automated checks
+Run from this directory:
+```sh
+npm test
+```
+The Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entry points, Level 1 content counts, JavaScript syntax, V2 storage/cache isolation, PWA manifest, speech-score honesty, and backup merge behavior.
+
+## Manual acceptance checklist
 1. Open `/V2/` on mobile and desktop widths.
 2. Select all 8 levels and open lessons.
-3. Complete a lesson only after the grammar question is correct; reload and verify progress.
-4. Complete daily mission and verify XP/streak behavior.
-5. Export JSON, clear only V2 local storage in a test profile, import JSON, verify merged progress.
-6. Verify service worker scope/cache does not control or delete the legacy root app cache.
+3. Complete a Level 1 lesson only after answering its grammar question correctly; reload and verify progress.
+4. Save lesson notes, reload, and verify they remain.
+5. Complete the daily mission once; confirm it cannot award XP again that day.
+6. Export JSON, import into a clean V2 test profile, and verify lesson progress and notes.
+7. Test Speaking Lab in a browser with and without speech-recognition support.
+8. Verify service worker scope/cache does not control or delete the legacy root app cache.
