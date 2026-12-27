@@ -37,7 +37,7 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
   assert.equal(topics.flat().length, 96);
 });
 
-test('all ten learning zones are present and interactive entry points exist', () => {
+test('all eleven learning zones are present and interactive entry points exist', () => {
   const modules = extractArray(html, 'const modules=');
   assert.equal(modules.length, 11);
   for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','Learning Path']) {
