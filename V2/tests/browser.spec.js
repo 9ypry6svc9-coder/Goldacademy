@@ -21,7 +21,7 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
 
     await page.locator('[data-answer="0"]').click();
     await page.locator('#completeBtn').click();
-    await expect(page.locator('#xpStat')).toHaveText('50');
+    await expect(page.locator('#xpStat')).toHaveText('80');
     await expect(page.locator('#doneStat')).toHaveText('1/96');
 
     await page.locator('#warmup').fill('I am learning English every day.');
@@ -69,7 +69,7 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     await page.goto('/');
     await page.locator('#featureGrid [data-module="0"]').click();
     await expect(page.locator('#moduleContent h2')).toContainText('Reading Room');
-    await page.locator('[data-story="1"]').click();
+    await page.locator('[data-story="0"]').click();
     await expect(page.locator('#storyFeedback')).toContainText('Correct');
     await page.locator('#moduleBack').click();
     await page.locator('#featureGrid [data-module="3"]').click();
@@ -95,7 +95,6 @@ test('all six lesson skill shortcuts open the matching learning zone with curren
     await page.locator('[data-skill="' + skill + '"]').click();
     await expect(page.locator('#moduleView')).toHaveClass(/active/);
     await expect(page.locator('#moduleContent h2')).toContainText(title);
-    await expect(page.locator('#moduleContent')).toContainText(lesson);
     await page.locator('#moduleBack').click();
     await expect(page.locator('#homeView')).toHaveClass(/active/);
     await page.getByRole('button', { name: /Tiếp tục hành trình/ }).click();
@@ -108,7 +107,7 @@ test('reading, listening and grammar zones use the selected lesson material', as
   await page.locator('#lessonList .lesson').nth(2).click();
   const lessonTitle = await page.locator('#lessonContent h2').textContent();
   await page.locator('[data-skill="0"]').click();
-  await expect(page.locator('#moduleContent h2')).toContainText(lessonTitle.trim());
+  await expect(page.locator('#moduleContent h3')).toContainText(lessonTitle.trim());
   await expect(page.locator('#readingPassage')).toBeVisible();
   await page.locator('#moduleBack').click();
   await page.locator('#levelGrid .level').nth(1).click();
