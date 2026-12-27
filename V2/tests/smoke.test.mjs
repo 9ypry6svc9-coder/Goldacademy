@@ -274,6 +274,12 @@ test('Student Intelligence dashboard records sessions, grammar errors, and vocab
 test('Vocabulary Intelligence builds a 480-card spaced repetition deck', () => {
   for (const name of ['vocab','level2Vocab','level3Vocab','level4Vocab','level5Vocab','level6Vocab','level7Vocab','level8Vocab']) assert.ok(html.includes('const '+name+'='));
   assert.ok(html.includes('const vocabularyCatalog=vocabularySources.flatMap'));
+  for (const name of ['vocab','level2Vocab','level3Vocab','level4Vocab','level5Vocab','level6Vocab','level7Vocab','level8Vocab']) {
+    const sets = extractArray(html, 'const '+name+'=');
+    assert.equal(sets.length, 12, name+' contains twelve lessons');
+    for (const words of sets) assert.equal(words.length, 5, name+' has five words per lesson');
+  }
+  assert.ok(html.includes("Date.parse(store[a.id].dueAt)-Date.parse(store[b.id].dueAt)"));
   assert.ok(html.includes("['🧠','Memory Trainer','Ôn từ vựng theo lịch lặp lại ngắt quãng']"));
   assert.ok(html.includes('function renderMemoryTrainer(box)'));
   assert.ok(html.includes('function beginMemorySession()'));
