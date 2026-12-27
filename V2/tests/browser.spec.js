@@ -41,7 +41,10 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     await expect(page.locator('#writing')).toHaveValue('My name is Alex.');
     await expect(page.locator('#reflection')).toHaveValue('I learned new words.');
 
-    await page.locator('#exportBtn').scrollIntoViewIfNeeded();
+    // Export controls live on the home view, so return there before downloading.
+    await page.locator('#backBtn').click();
+    await expect(page.locator('#homeView')).toHaveClass(/active/);
+    await expect(page.locator('#exportBtn')).toBeVisible();
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#exportBtn').click();
     const download = await downloadPromise;
