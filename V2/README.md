@@ -7,6 +7,7 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Interactive entry points for all ten learning zones.
 - Levels 1–8: all 96 lessons have authored content, each with five vocabulary items, a distinct reading passage, and a grammar check (480 vocabulary items total).
 - Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
+- Lesson-specific Listening Lab reads the current lesson passage aloud with playback, pause/resume, stop, adjustable speed (0.75×–1.1×), and a hide/show transcript.
 - XP, daily mission, streak, badges, and lesson completion.
 - Lesson notes persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
