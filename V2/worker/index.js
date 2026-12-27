@@ -59,7 +59,8 @@ export default {
     if (env.ALLOWED_ORIGIN && origin !== env.ALLOWED_ORIGIN) {
       return json({ error: "Origin not allowed." }, 403, origin, env);
     }
-    if (!env.ALLOWED_ORIGIN) return json({ error: "Server is missing ALLOWED_ORIGIN configuration." }, 503, origin, env);\n    if (!env.OPENAI_API_KEY) return json({ error: "Server is missing OPENAI_API_KEY secret." }, 503, origin, env);
+    if (!env.ALLOWED_ORIGIN) return json({ error: "Server is missing ALLOWED_ORIGIN configuration." }, 503, origin, env);
+    if (!env.OPENAI_API_KEY) return json({ error: "Server is missing OPENAI_API_KEY secret." }, 503, origin, env);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (!allowedByRateLimit(ip)) return json({ error: "Bạn gửi quá nhanh. Vui lòng đợi một phút rồi thử lại." }, 429, origin, env);
