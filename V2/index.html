@@ -149,7 +149,7 @@ replicability:{emoji:'🔁',category:'science',vi:'khả năng tái lập'},
 limitation:{emoji:'🚧',category:'research',vi:'hạn chế'},
 contribution:{emoji:'🎁',category:'work',vi:'đóng góp'},
 capstone:{emoji:'🎓',category:'education',vi:'dự án tổng kết'},
-sustainability:{emoji:'♻️',category:'environment',vi:'tính bền vững'}
+sustainability:{emoji:'♻️',category:'environment',vi:'tính bền vững'},deliverable:{emoji:'📦',category:'work',vi:'sản phẩm bàn giao'},reflection:{emoji:'🪞',category:'thinking',vi:'sự suy ngẫm'}
 };
 function visualForWord(word){const key=String(word||'').toLowerCase().replace(/[^a-z]/g,'');return vocabularyVisuals[key]||{emoji:'🔤',category:'general'}}
 const visualVocabulary=Object.entries(vocabularyVisuals).filter(([,v])=>v.vi).map(([en,v])=>({e:v.emoji,en,vi:v.vi,group:v.category}));
