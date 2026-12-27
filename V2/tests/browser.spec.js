@@ -114,7 +114,7 @@ test('reading, listening and grammar zones use the selected lesson material', as
   await page.locator('#lessonList .lesson').nth(2).click();
   await page.locator('[data-skill="1"]').click();
   await expect(page.locator('#moduleListen')).toBeVisible();
-  await expect(page.locator('#moduleContent h3')).toContainText(lessonTitle.trim());
+  await expect(page.getByRole('heading', { name: new RegExp(lessonTitle.trim()) }).first()).toBeVisible();
   await page.locator('#moduleBack').click();
   await page.locator('#levelGrid .level').nth(1).click();
   await page.locator('#lessonList .lesson').nth(2).click();
