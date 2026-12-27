@@ -56,6 +56,9 @@ test('Level 1 has distinct vocabulary, reading passages, and grammar checks for 
   assert.equal(words.length, 12);
   assert.equal(questions.length, 12);
   assert.equal(readings.length, 12);
+  assert.equal(new Set(readings).size, 12, 'Level 1 reading passages are distinct');
+  assert.equal(new Set(questions.map(item => item.q)).size, 12, 'Level 1 grammar prompts are distinct');
+  for (const set of words) assert.equal(set.length, 5, 'each Level 1 lesson has five vocabulary items');
 });
 
 
@@ -68,7 +71,7 @@ test('Level 2 has twelve authored vocabulary sets, readings, and grammar checks'
   assert.equal(readings.length, 12);
   assert.equal(new Set(readings).size, 12, 'reading passages are distinct');
   assert.equal(new Set(questions.map(item => item.q)).size, 12, 'grammar prompts are distinct');
-  for (const set of words) assert.equal(set.length, 4, 'each lesson has four vocabulary items');
+  for (const set of words) assert.equal(set.length, 5, 'each Level 2 lesson has five vocabulary items');
   assert.ok(html.includes('level2Vocab[x.n]'));
   assert.ok(html.includes('level2Questions[x.n]'));
   assert.ok(html.includes('level2Texts[x.n]'));
@@ -201,4 +204,16 @@ test('Level 8 has twelve authored vocabulary sets, readings, and grammar checks'
   assert.ok(html.includes('x.l===7?level8Vocab[x.n]'));
   assert.ok(html.includes('x.l===7?level8Questions[x.n]'));
   assert.ok(html.includes('x.l===7?level8Texts[x.n]'));
+});
+
+test('every grammar question has valid choices and a correct answer index', () => {
+  for (const declaration of ['const questions=','const level2Questions=','const level3Questions=','const level4Questions=','const level5Questions=','const level6Questions=','const level7Questions=','const level8Questions=']) {
+    const items = extractArray(html, declaration);
+    for (const item of items) {
+      assert.ok(Array.isArray(item.a) && item.a.length >= 2, declaration + ' choices');
+      assert.ok(Number.isInteger(item.correct) && item.correct >= 0 && item.correct < item.a.length, declaration + ' correct answer');
+      assert.ok(typeof item.why === 'string' && item.why.length > 0, declaration + ' explanation');
+    }
+  }
+});
 });
