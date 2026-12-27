@@ -13,11 +13,11 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Lesson notes persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
 - Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
-- AI Teacher Smart Tutor: interactive chat, level-aware coaching, common grammar corrections with Vietnamese explanations, vocabulary hints, quick prompts, optional speech input, and English text-to-speech. The current tutor is an on-device rule-based prototype; it does not claim to be a live LLM or cloud AI.
+- AI Teacher Smart Tutor: on-device practice mode plus an optional secure Cloudflare Worker proxy to the OpenAI Responses API; live chat, level-aware teaching instructions, Vietnamese grammar explanations, optional browser speech input, and text-to-speech. API keys stay server-side.
 
 ## Known limitations
 - Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive assessment, and broader question banks.
-- Live LLM integration, adaptive long-context tutoring, reliable automated writing assessment, cloud sync, authentication, and conflict-safe cross-device merge are not implemented.
+- Production-grade authentication/global abuse prevention, adaptive long-context tutoring, reliable automated writing assessment, microphone-audio assessment, cloud sync, and conflict-safe cross-device merge are not implemented. Configure and deploy `V2/worker` separately before enabling live AI.
 - Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
 - Deployment to a public preview URL has not been completed.
 
@@ -37,3 +37,7 @@ Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entr
 6. Export JSON, import into a clean V2 test profile, and verify lesson progress and notes.
 7. Test Speaking Lab in a browser with and without speech-recognition support.
 8. Verify service worker scope/cache does not control or delete the legacy root app cache.
+
+
+## Live AI Teacher setup
+See [Worker deployment guide](./worker/README.md). The Cloudflare Worker stores `OPENAI_API_KEY` as a secret and serves as the only browser-facing proxy to the OpenAI Responses API. Replace the placeholder origin in `worker/wrangler.toml`, deploy the Worker, then enter its URL in AI Teacher settings. Do not put API keys in browser code.
