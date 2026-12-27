@@ -265,7 +265,7 @@ test('Level 1–2 vocabulary has explicit entries in the shared visual dictionar
   assert.ok(dictionaryStart >= 0 && dictionaryEnd > dictionaryStart);
   const keys = new Set([...html.slice(dictionaryStart, dictionaryEnd).matchAll(/([A-Za-z]+):\{emoji:/g)].map(match => match[1].toLowerCase()));
   const normalize = word => word.toLowerCase().replace(/[^a-z]/g, '');
-  for (const declaration of ['const vocab=', 'const level2Vocab=', 'const level3Vocab=', 'const level4Vocab=', 'const level5Vocab=', 'const level6Vocab=']) {
+  for (const declaration of ['const vocab=', 'const level2Vocab=', 'const level3Vocab=', 'const level4Vocab=', 'const level5Vocab=', 'const level6Vocab=', 'const level7Vocab=', 'const level8Vocab=']) {
     const words = extractArray(html, declaration).flat().map(item => normalize(item.en));
     for (const word of words) assert.ok(keys.has(word), declaration + ' visual missing for ' + word);
   }
