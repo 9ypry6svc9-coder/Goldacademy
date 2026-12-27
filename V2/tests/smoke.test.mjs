@@ -58,6 +58,22 @@ test('Level 1 has distinct vocabulary, reading passages, and grammar checks for 
   assert.equal(readings.length, 12);
 });
 
+
+test('Level 2 has twelve authored vocabulary sets, readings, and grammar checks', () => {
+  const words = extractArray(html, 'const level2Vocab=');
+  const questions = extractArray(html, 'const level2Questions=');
+  const readings = extractArray(html, 'const level2Texts=');
+  assert.equal(words.length, 12);
+  assert.equal(questions.length, 12);
+  assert.equal(readings.length, 12);
+  assert.equal(new Set(readings).size, 12, 'reading passages are distinct');
+  assert.equal(new Set(questions.map(item => item.q)).size, 12, 'grammar prompts are distinct');
+  for (const set of words) assert.equal(set.length, 4, 'each lesson has four vocabulary items');
+  assert.ok(html.includes('level2Vocab[x.n]'));
+  assert.ok(html.includes('level2Questions[x.n]'));
+  assert.ok(html.includes('level2Texts[x.n]'));
+});
+
 test('application JavaScript parses without syntax errors', () => {
   const marker = '<script>';
   const endMarker = '</script>';
