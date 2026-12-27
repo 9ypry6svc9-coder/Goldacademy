@@ -29,7 +29,8 @@ function allowedByRateLimit(ip) {
   const now = Date.now();
   const entry = buckets.get(ip);
   if (!entry || now - entry.start >= WINDOW_MS) {
-    if (buckets.size > 3000) { for (const [key, value] of buckets) if (now - value.start >= WINDOW_MS) buckets.delete(key); }\n    buckets.set(ip, { start: now, count: 1 });
+    if (buckets.size > 3000) { for (const [key, value] of buckets) if (now - value.start >= WINDOW_MS) buckets.delete(key); }
+    buckets.set(ip, { start: now, count: 1 });
     return true;
   }
   entry.count += 1;
