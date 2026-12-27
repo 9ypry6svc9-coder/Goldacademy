@@ -14,7 +14,7 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Lesson notes, diagnostic history, and assessment history persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
 - Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
-- AI Teacher Smart Tutor: on-device practice mode plus an optional secure Cloudflare Worker proxy to the OpenAI Responses API; live chat, level-aware teaching instructions, Vietnamese grammar explanations, optional browser speech input, and text-to-speech. API keys stay server-side.
+- AI Teacher Smart Tutor: on-device practice mode plus an optional secure Cloudflare Worker proxy to the OpenAI Responses API; live chat, level-aware teaching instructions, Vietnamese grammar explanations, optional browser speech input, text-to-speech, and priority-skill context from the learner profile. API keys stay server-side.
 
 ## Known limitations
 - Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive question banks, and deeper activity design.
