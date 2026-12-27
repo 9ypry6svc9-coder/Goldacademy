@@ -44,20 +44,7 @@ const topics=[
 ['Mastering Nuance','Language & Identity','The Future of Work','Ideas That Change Us','Advanced Rhetoric','Literature & Meaning','Global Perspectives','Expert Presentations','Complex Negotiations','Academic Argument','Capstone Preparation','Grand Finale']
 ];
 const modules=[['📖','Reading Room','Đọc hiểu qua câu chuyện và văn bản'],['🎧','Listening Lab','Nghe chủ động theo ngữ cảnh'],['🗣️','Speaking Lab','Luyện nói và hội thoại'],['⚔️','Grammar Battle','Thử thách ngữ pháp'],['🧩','Word Quest','Săn từ vựng'],['🎯','Daily Mission','Nhiệm vụ mỗi ngày'],['🧠','Smart Review','Ôn tập thông minh'],['📚','Homework Center','Bài tập về nhà'],['🤖','AI Teacher','Gia sư AI'],['📜','Story Mode','Học qua cốt truyện']];
-const vocab=[
-[{en:'hello',vi:'xin chào'},{en:'name',vi:'tên'},{en:'meet',vi:'gặp'},{en:'nice',vi:'vui / tốt đẹp'}],
-[{en:'mother',vi:'mẹ'},{en:'father',vi:'bố'},{en:'sister',vi:'chị/em gái'},{en:'brother',vi:'anh/em trai'}],
-[{en:'one',vi:'một'},{en:'three',vi:'ba'},{en:'red',vi:'màu đỏ'},{en:'blue',vi:'màu xanh dương'}],
-[{en:'teacher',vi:'giáo viên'},{en:'student',vi:'học sinh'},{en:'desk',vi:'bàn học'},{en:'board',vi:'bảng'}],
-[{en:'wake up',vi:'thức dậy'},{en:'breakfast',vi:'bữa sáng'},{en:'brush',vi:'đánh / chải'},{en:'homework',vi:'bài tập về nhà'}],
-[{en:'rice',vi:'cơm / gạo'},{en:'noodles',vi:'mì'},{en:'apple',vi:'quả táo'},{en:'milk',vi:'sữa'}],
-[{en:'kitchen',vi:'nhà bếp'},{en:'bedroom',vi:'phòng ngủ'},{en:'garden',vi:'vườn'},{en:'living room',vi:'phòng khách'}],
-[{en:'kind',vi:'tốt bụng'},{en:'funny',vi:'hài hước'},{en:'helpful',vi:'hay giúp đỡ'},{en:'together',vi:'cùng nhau'}],
-[{en:'dog',vi:'chó'},{en:'cat',vi:'mèo'},{en:'bird',vi:'chim'},{en:'fish',vi:'cá'}],
-[{en:'park',vi:'công viên'},{en:'shop',vi:'cửa hàng'},{en:'hospital',vi:'bệnh viện'},{en:'street',vi:'đường phố'}],
-[{en:'Saturday',vi:'thứ Bảy'},{en:'Sunday',vi:'Chủ nhật'},{en:'visit',vi:'thăm'},{en:'play',vi:'chơi'}],
-[{en:'once upon a time',vi:'ngày xửa ngày xưa'},{en:'forest',vi:'khu rừng'},{en:'rabbit',vi:'con thỏ'},{en:'brave',vi:'dũng cảm'}]
-];
+const vocab=[[{"en":"hello","vi":"xin chào"},{"en":"name","vi":"tên"},{"en":"meet","vi":"gặp"},{"en":"nice","vi":"vui / tốt đẹp"},{"en":"school","vi":"trường học"}],[{"en":"mother","vi":"mẹ"},{"en":"father","vi":"bố"},{"en":"sister","vi":"chị/em gái"},{"en":"brother","vi":"anh/em trai"},{"en":"teacher","vi":"giáo viên"}],[{"en":"one","vi":"một"},{"en":"three","vi":"ba"},{"en":"red","vi":"màu đỏ"},{"en":"blue","vi":"màu xanh dương"},{"en":"friend","vi":"bạn bè"}],[{"en":"teacher","vi":"giáo viên"},{"en":"student","vi":"học sinh"},{"en":"desk","vi":"bàn học"},{"en":"board","vi":"bảng"},{"en":"family","vi":"gia đình"}],[{"en":"wake up","vi":"thức dậy"},{"en":"breakfast","vi":"bữa sáng"},{"en":"brush","vi":"đánh / chải"},{"en":"homework","vi":"bài tập về nhà"},{"en":"morning","vi":"buổi sáng"}],[{"en":"rice","vi":"cơm / gạo"},{"en":"noodles","vi":"mì"},{"en":"apple","vi":"quả táo"},{"en":"milk","vi":"sữa"},{"en":"water","vi":"nước"}],[{"en":"kitchen","vi":"nhà bếp"},{"en":"bedroom","vi":"phòng ngủ"},{"en":"garden","vi":"vườn"},{"en":"living room","vi":"phòng khách"},{"en":"book","vi":"sách"}],[{"en":"kind","vi":"tốt bụng"},{"en":"funny","vi":"hài hước"},{"en":"helpful","vi":"hay giúp đỡ"},{"en":"together","vi":"cùng nhau"},{"en":"happy","vi":"vui vẻ"}],[{"en":"dog","vi":"chó"},{"en":"cat","vi":"mèo"},{"en":"bird","vi":"chim"},{"en":"fish","vi":"cá"},{"en":"small","vi":"nhỏ"}],[{"en":"park","vi":"công viên"},{"en":"shop","vi":"cửa hàng"},{"en":"hospital","vi":"bệnh viện"},{"en":"street","vi":"đường phố"},{"en":"today","vi":"hôm nay"}],[{"en":"Saturday","vi":"thứ Bảy"},{"en":"Sunday","vi":"Chủ nhật"},{"en":"visit","vi":"thăm"},{"en":"play","vi":"chơi"},{"en":"please","vi":"làm ơn"}],[{"en":"once upon a time","vi":"ngày xửa ngày xưa"},{"en":"forest","vi":"khu rừng"},{"en":"rabbit","vi":"con thỏ"},{"en":"brave","vi":"dũng cảm"},{"en":"thank","vi":"cảm ơn"}]];
 const lessonTexts=[
 'Hello! My name is Mia. I am happy to meet you. This is my new friend, Ben. We say hello and tell each other our names.',
 'This is my family. My mother is Lan and my father is Minh. I have one sister and one brother. We love our family.',
@@ -73,20 +60,7 @@ const lessonTexts=[
 'Once upon a time, a brave rabbit lived in a green forest. He helped his friends and learned that kindness is important.'
 ];
 
-const level2Vocab=[
-[{en:'subject',vi:'môn học'},{en:'timetable',vi:'thời khóa biểu'},{en:'break',vi:'giờ nghỉ'},{en:'library',vi:'thư viện'}],
-[{en:'quarter past',vi:'15 phút qua'},{en:'half past',vi:'30 phút qua'},{en:'noon',vi:'buổi trưa'},{en:'midnight',vi:'nửa đêm'}],
-[{en:'painting',vi:'vẽ tranh'},{en:'cycling',vi:'đạp xe'},{en:'collect',vi:'sưu tầm'},{en:'enjoy',vi:'thích / tận hưởng'}],
-[{en:'price',vi:'giá tiền'},{en:'cheap',vi:'rẻ'},{en:'expensive',vi:'đắt'},{en:'change',vi:'tiền thừa / thay đổi'}],
-[{en:'exercise',vi:'tập thể dục'},{en:'vegetable',vi:'rau củ'},{en:'sleep',vi:'ngủ'},{en:'healthy',vi:'khỏe mạnh'}],
-[{en:'sunny',vi:'có nắng'},{en:'cloudy',vi:'nhiều mây'},{en:'rainy',vi:'có mưa'},{en:'temperature',vi:'nhiệt độ'}],
-[{en:'turn left',vi:'rẽ trái'},{en:'turn right',vi:'rẽ phải'},{en:'straight ahead',vi:'đi thẳng'},{en:'crossroads',vi:'ngã tư'}],
-[{en:'nurse',vi:'y tá'},{en:'farmer',vi:'nông dân'},{en:'engineer',vi:'kỹ sư'},{en:'uniform',vi:'đồng phục'}],
-[{en:'team',vi:'đội'},{en:'practice',vi:'luyện tập'},{en:'score',vi:'tỉ số'},{en:'match',vi:'trận đấu'}],
-[{en:'invitation',vi:'lời mời'},{en:'celebrate',vi:'tổ chức kỷ niệm'},{en:'guest',vi:'khách'},{en:'present',vi:'món quà'}],
-[{en:'yesterday',vi:'hôm qua'},{en:'visited',vi:'đã thăm'},{en:'watched',vi:'đã xem'},{en:'travelled',vi:'đã đi du lịch'}],
-[{en:'tomorrow',vi:'ngày mai'},{en:'plan',vi:'kế hoạch'},{en:'will',vi:'sẽ'},{en:'probably',vi:'có lẽ'}]
-];
+const level2Vocab=[[{"en":"subject","vi":"môn học"},{"en":"timetable","vi":"thời khóa biểu"},{"en":"break","vi":"giờ nghỉ"},{"en":"library","vi":"thư viện"},{"en":"arrive","vi":"đến nơi"}],[{"en":"quarter past","vi":"15 phút qua"},{"en":"half past","vi":"30 phút qua"},{"en":"noon","vi":"buổi trưa"},{"en":"midnight","vi":"nửa đêm"},{"en":"borrow","vi":"mượn"}],[{"en":"painting","vi":"vẽ tranh"},{"en":"cycling","vi":"đạp xe"},{"en":"collect","vi":"sưu tầm"},{"en":"enjoy","vi":"thích / tận hưởng"},{"en":"careful","vi":"cẩn thận"}],[{"en":"price","vi":"giá tiền"},{"en":"cheap","vi":"rẻ"},{"en":"expensive","vi":"đắt"},{"en":"change","vi":"tiền thừa / thay đổi"},{"en":"decide","vi":"quyết định"}],[{"en":"exercise","vi":"tập thể dục"},{"en":"vegetable","vi":"rau củ"},{"en":"sleep","vi":"ngủ"},{"en":"healthy","vi":"khỏe mạnh"},{"en":"enough","vi":"đủ"}],[{"en":"sunny","vi":"có nắng"},{"en":"cloudy","vi":"nhiều mây"},{"en":"rainy","vi":"có mưa"},{"en":"temperature","vi":"nhiệt độ"},{"en":"future","vi":"tương lai"}],[{"en":"turn left","vi":"rẽ trái"},{"en":"turn right","vi":"rẽ phải"},{"en":"straight ahead","vi":"đi thẳng"},{"en":"crossroads","vi":"ngã tư"},{"en":"invite","vi":"mời"}],[{"en":"nurse","vi":"y tá"},{"en":"farmer","vi":"nông dân"},{"en":"engineer","vi":"kỹ sư"},{"en":"uniform","vi":"đồng phục"},{"en":"journey","vi":"hành trình"}],[{"en":"team","vi":"đội"},{"en":"practice","vi":"luyện tập"},{"en":"score","vi":"tỉ số"},{"en":"match","vi":"trận đấu"},{"en":"message","vi":"tin nhắn"}],[{"en":"invitation","vi":"lời mời"},{"en":"celebrate","vi":"tổ chức kỷ niệm"},{"en":"guest","vi":"khách"},{"en":"present","vi":"món quà"},{"en":"popular","vi":"phổ biến"}],[{"en":"yesterday","vi":"hôm qua"},{"en":"visited","vi":"đã thăm"},{"en":"watched","vi":"đã xem"},{"en":"travelled","vi":"đã đi du lịch"},{"en":"quiet","vi":"yên tĩnh"}],[{"en":"tomorrow","vi":"ngày mai"},{"en":"plan","vi":"kế hoạch"},{"en":"will","vi":"sẽ"},{"en":"probably","vi":"có lẽ"},{"en":"return","vi":"trở lại"}]];
 const level2Texts=[
 'Our school timetable is busy but interesting. We study English, science, and history. During the break, I sometimes visit the library and read a comic book with my friends.',
 'It is quarter past seven now. My first lesson starts at eight, and lunch is at noon. I usually finish school at half past four and go home before dinner.',
