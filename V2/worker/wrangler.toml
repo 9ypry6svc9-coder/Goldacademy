@@ -2,3 +2,7 @@ name = "gold-english-academy-ai"
 main = "worker.js"
 compatibility_date = "2026-12-27"
 workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://9ypry6svc9-coder.github.io"
+OPENAI_MODEL = "gpt-4.1-mini"
