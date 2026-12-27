@@ -171,7 +171,7 @@ function moduleContent(index){
  endpointInput.value=localStorage.getItem(endpointKey)||'';
  let history=[];try{history=JSON.parse(sessionStorage.getItem(historyKey)||'[]');if(!Array.isArray(history))history=[]}catch(e){history=[]}
  const paint=()=>{chatLog.innerHTML=history.map(m=>'<div class="ai-message '+(m.role==='user'?'user':'assistant')+'"><strong>'+(m.role==='user'?'ĐẠI CA':'GIA SƯ AI')+'</strong>'+escapeHtml(m.content)+'</div>').join('');chatLog.scrollTop=chatLog.scrollHeight};
- const saveEndpoint=()=>{const v=endpointInput.value.trim().replace(/\\/$/,'');if(!/^https:\\/\\/[^\\s]+$/i.test(v)){conn.textContent='Địa chỉ Worker chưa hợp lệ. Hãy nhập URL HTTPS.';return false}localStorage.setItem(endpointKey,v);conn.textContent='Đã lưu địa chỉ Worker trên thiết bị.';return true};
+ const saveEndpoint=()=>{const v=endpointInput.value.trim();let valid=false;try{valid=new URL(v).protocol==='https:'}catch(e){}if(!valid){conn.textContent='Địa chỉ Worker chưa hợp lệ. Hãy nhập URL HTTPS.';return false}localStorage.setItem(endpointKey,v);conn.textContent='Đã lưu địa chỉ Worker trên thiết bị.';return true};
  document.getElementById('saveAiEndpoint').onclick=saveEndpoint;
  document.getElementById('clearAiChat').onclick=()=>{history=[];sessionStorage.removeItem(historyKey);paint();status.textContent='Đã xoá hội thoại.'};
  const send=async()=>{const question=questionInput.value.trim();if(!question)return;if(!localStorage.getItem(endpointKey)&&!saveEndpoint())return;const endpoint=localStorage.getItem(endpointKey);history.push({role:'user',content:question});questionInput.value='';paint();status.textContent='Gia sư đang suy nghĩ…';document.getElementById('sendAiQuestion').disabled=true;
@@ -183,7 +183,8 @@ function moduleContent(index){
 }
  bindChoices('[data-path]',b=>{let panel=document.getElementById('storyPath');panel.classList.remove('hide');panel.textContent=b.dataset.path==='0'?'The librarian thanks you and returns the key to its owner. You made a thoughtful choice.':'Your classmates help you find the owner. Great teamwork!'});
 }
-function escapeHtml(value){return String(value).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]))}\nfunction show(which){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(which+'View').classList.add('active');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===which));window.scrollTo({top:0,behavior:'smooth'})}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(which){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(which+'View').classList.add('active');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===which));window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('continueBtn').onclick=()=>{let l=Math.min(7,Math.floor(total()/12));let n=topics[l].findIndex((_,i)=>!data.completed.includes(id(l,i)));openLesson(l,n<0?0:n)};
 document.getElementById('backBtn').onclick=()=>show('home');document.getElementById('moduleBack').onclick=()=>show('home');document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>show(b.dataset.nav));
 function exportData(){let blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gold-academy-v2-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
