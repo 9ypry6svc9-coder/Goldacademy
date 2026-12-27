@@ -187,3 +187,18 @@ test('Level 7 has twelve authored vocabulary sets, readings, and grammar checks'
   assert.ok(html.includes('x.l===6?level7Questions[x.n]'));
   assert.ok(html.includes('x.l===6?level7Texts[x.n]'));
 });
+
+test('Level 8 has twelve authored vocabulary sets, readings, and grammar checks', () => {
+  const words = extractArray(html, 'const level8Vocab=');
+  const questions = extractArray(html, 'const level8Questions=');
+  const readings = extractArray(html, 'const level8Texts=');
+  assert.equal(words.length, 12);
+  assert.equal(questions.length, 12);
+  assert.equal(readings.length, 12);
+  assert.equal(new Set(readings).size, 12, 'Level 8 reading passages are distinct');
+  assert.equal(new Set(questions.map(item => item.q)).size, 12, 'Level 8 grammar prompts are distinct');
+  for (const set of words) assert.equal(set.length, 5, 'each Level 8 lesson has five vocabulary items');
+  assert.ok(html.includes('x.l===7?level8Vocab[x.n]'));
+  assert.ok(html.includes('x.l===7?level8Questions[x.n]'));
+  assert.ok(html.includes('x.l===7?level8Texts[x.n]'));
+});
