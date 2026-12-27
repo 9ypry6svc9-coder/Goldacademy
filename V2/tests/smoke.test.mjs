@@ -16,7 +16,7 @@ function extractArray(source, declaration) {
     const ch = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === '\\\\') escaped = true;
+      else if (ch.charCodeAt(0) === 92) escaped = true;
       else if (ch === quote) quote = '';
       continue;
     }
@@ -37,11 +37,11 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
   assert.equal(topics.flat().length, 96);
 });
 
-test('all ten learning zones are present', () => {
+test('all ten learning zones are present in the feature model', () => {
   const modules = extractArray(html, 'const modules=');
   assert.equal(modules.length, 10);
   for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode']) {
-    assert.ok(modules.some(item => item[1] === name), name + ' exists in navigation model');
+    assert.ok(modules.some(item => item[1] === name), name + ' exists');
   }
 });
 
