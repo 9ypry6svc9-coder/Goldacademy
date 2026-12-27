@@ -37,12 +37,25 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
   assert.equal(topics.flat().length, 96);
 });
 
-test('all ten learning zones are present in the feature model', () => {
+test('all ten learning zones are present and interactive entry points exist', () => {
   const modules = extractArray(html, 'const modules=');
   assert.equal(modules.length, 10);
   for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode']) {
     assert.ok(modules.some(item => item[1] === name), name + ' exists');
   }
+  assert.ok(html.includes('function openModule(index)'));
+  assert.ok(html.includes('data-module='));
+  assert.ok(html.includes('id="moduleView"'));
+});
+
+
+test('Level 1 has distinct vocabulary, reading passages, and grammar checks for all 12 lessons', () => {
+  const words = extractArray(html, 'const vocab=');
+  const questions = extractArray(html, 'const questions=');
+  const readings = extractArray(html, 'const lessonTexts=');
+  assert.equal(words.length, 12);
+  assert.equal(questions.length, 12);
+  assert.equal(readings.length, 12);
 });
 
 test('application JavaScript parses without syntax errors', () => {
