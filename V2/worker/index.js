@@ -86,7 +86,18 @@ export default {
       return json({ error: "The latest message must be from the learner." }, 400, origin, env);
     }
 
+    const skillLabels = { listening: "Listening", reading: "Reading", grammar: "Grammar", vocabulary: "Vocabulary", speaking: "Speaking", writing: "Writing" };
+    const learnerSkills = Array.isArray(body.skills) ? body.skills
+      .filter(item => item && Object.hasOwn(skillLabels, item.key) && Number.isFinite(Number(item.score)) && Number(item.score) >= 0 && Number(item.score) <= 100)
+      .map(item => ({ key: item.key, score: Number(item.score), selfRated: item.selfRated === true }))
+      .slice(0, 6) : [];
+    const priorities = learnerSkills.filter(item => item.score !== null).sort((a, b) => a.score - b.score).slice(0, 2);
+    const learnerProfile = priorities.length
+      ? "Learner's current priority skills: " + priorities.map(item => skillLabels[item.key] + " (" + item.score + "/100" + (item.selfRated ? ", self-rated" : "") + ")").join("; ") + ". Gently adapt examples and follow-up practice toward these areas without repeatedly mentioning scores."
+      : "No diagnostic skill profile is available yet. Use the conversation to discover the learner's needs.";
+
     const instructions = `You are Gold English Academy's patient, encouraging English tutor for a learner at CEFR-appropriate level ${level}/8.
+${learnerProfile}
 Teach English through friendly conversation. Ask one clear follow-up question at a time. Adapt vocabulary and sentence complexity to the stated level.
 When the learner makes an error, first acknowledge their meaning, then show a natural corrected sentence, explain the most important correction briefly in Vietnamese, and invite them to try again. Do not over-correct every minor stylistic choice.
 Use mostly English for practice, with concise Vietnamese explanations when useful. Keep replies focused (normally under 130 words), age-appropriate, respectful, and encouraging.
