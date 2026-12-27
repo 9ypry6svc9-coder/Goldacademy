@@ -1,0 +1,10 @@
+{
+  "name": "Gold English Academy V2",
+  "short_name": "Gold English V2",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "description": "Học mà chơi, chơi mà học."
+}
