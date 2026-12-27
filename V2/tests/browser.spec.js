@@ -168,3 +168,19 @@ test('all ten learning-zone cards open their own content without runtime errors'
   }
   expect(errors).toEqual([]);
 });
+
+
+test('English Runner action game opens with touch controls and canvas', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('#featureGrid [data-game]').click();
+  await page.locator('#moduleContent [data-action-game="runner"]').click();
+  await expect(page.locator('#runnerCanvas')).toBeVisible();
+  await expect(page.locator('#runnerLeft')).toBeVisible();
+  await expect(page.locator('#runnerRight')).toBeVisible();
+  await expect(page.locator('#runnerJump')).toBeVisible();
+  await page.locator('#runnerJump').click();
+  expect(errors).toEqual([]);
+});
