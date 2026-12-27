@@ -24,7 +24,7 @@ Run from this directory:
 ```sh
 npm test
 ```
-The Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entry points, Levels 1–8 content counts and distinct reading/grammar prompts, JavaScript syntax, V2 storage/cache isolation, PWA manifest, speech-score honesty, grammar answer validity, XP/daily mission guards, and backup validation/merge behavior.
+Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entry points, Levels 1–8 content counts and distinct reading/grammar prompts, JavaScript syntax, V2 storage/cache isolation, PWA manifest, speech-score honesty, grammar answer validity, XP/daily mission guards, and backup validation/merge behavior. Playwright browser tests exercise mobile lesson completion and XP validation, reload persistence, lesson notes, JSON backup download, desktop navigation, and interactive learning-zone feedback. GitHub Actions installs Chromium and runs both suites.
 
 ## Manual acceptance checklist
 1. Open `/V2/` on mobile and desktop widths.
