@@ -257,3 +257,16 @@ test('AI Teacher receives the learner profile for adaptive coaching', () => {
   assert.ok(html.includes('learnerProfile'));
   assert.ok(html.includes('priority skills'));
 });
+
+test('Student Intelligence dashboard records sessions, grammar errors, and vocabulary views', () => {
+  assert.ok(html.includes("['📊','Student Intelligence','Báo cáo và phân tích tiến bộ học tập']"));
+  assert.ok(html.includes('function renderDashboard(box)'));
+  assert.ok(html.includes('function startStudySegment()'));
+  assert.ok(html.includes('function logGrammarMistake(q,level)'));
+  assert.ok(html.includes('function logVocabView(word,meaning,source)'));
+  assert.ok(html.includes('id="printLearningReport"'));
+  assert.ok(html.includes('data.studySessions'));
+  assert.ok(html.includes('data.grammarMistakes'));
+  assert.ok(html.includes('data.vocabEvents'));
+  assert.ok(worker.includes('foundation-3'));
+});
