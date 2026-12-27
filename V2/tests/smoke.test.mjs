@@ -46,15 +46,24 @@ test('all ten learning zones are present in the feature model', () => {
 });
 
 test('application JavaScript parses without syntax errors', () => {
-  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-  assert.ok(scripts.length > 0, 'inline application script exists');
-  for (const script of scripts) new vm.Script(script[1]);
+  const marker = '<script>';
+  const endMarker = '</script>';
+  let cursor = 0, count = 0;
+  while ((cursor = html.indexOf(marker, cursor)) !== -1) {
+    const start = cursor + marker.length;
+    const end = html.indexOf(endMarker, start);
+    assert.notEqual(end, -1, 'script closing tag exists');
+    new vm.Script(html.slice(start, end));
+    count++;
+    cursor = end + endMarker.length;
+  }
+  assert.ok(count > 0, 'inline application script exists');
 });
 
 test('V2 storage and service worker are isolated from legacy app', () => {
-  assert.match(html, /goldEnglishAcademyV2/);
-  assert.match(worker, /gold-academy-v2-/);
-  assert.doesNotMatch(worker, /goldacademy-v13/);
+  assert.ok(html.includes('goldEnglishAcademyV2'));
+  assert.ok(worker.includes('gold-academy-v2-'));
+  assert.ok(!worker.includes('goldacademy-v13'));
 });
 
 test('PWA manifest is valid and scoped to V2', () => {
@@ -65,12 +74,12 @@ test('PWA manifest is valid and scoped to V2', () => {
 });
 
 test('speech recognition is not represented as a fabricated score', () => {
-  assert.match(html, /không chấm điểm phát âm/i);
-  assert.doesNotMatch(html, /pronunciationScore\\s*=\\s*100/);
+  assert.ok(html.toLowerCase().includes('không chấm điểm phát âm'));
+  assert.ok(!html.includes('pronunciationScore=100'));
 });
 
 test('backup import validates data and merges completed lessons', () => {
-  assert.match(html, /Array\\.isArray\\(b\\.completed\\)/);
-  assert.match(html, /new Set\\(\\[\\.\\.\\.data\\.completed/);
-  assert.match(html, /gold-academy-v2-backup-/);
+  assert.ok(html.includes('Array.isArray(b.completed)'));
+  assert.ok(html.includes('new Set([...data.completed'));
+  assert.ok(html.includes('gold-academy-v2-backup-'));
 });
