@@ -232,3 +232,16 @@ test('backup import rejects malformed XP, streak, and notes while filtering less
   assert.ok(html.includes("typeof x==='string'&&/^L[1-8]-(0[1-9]|1[0-2])$/.test(x)"));
   assert.ok(html.includes('data.notes={...b.notes,...(data.notes||{})}'));
 });
+
+test('learning zones provide expanded level-specific practice banks', () => {
+  assert.ok(html.includes('Reading comprehension · 10 câu luyện đọc'));
+  assert.ok(html.includes('Grammar workout · 12 thử thách'));
+  assert.ok(html.includes('Vocabulary vault'));
+  assert.ok(html.includes('Speaking missions · 8 lượt luyện nói'));
+  assert.ok(html.includes('Writing workshop · 6 bài viết'));
+  assert.ok(html.includes('Listening workout · Nghe từ vựng'));
+  assert.ok(html.includes('7-day mission calendar'));
+  assert.ok(html.includes('Smart Review · 60-card review bank'));
+  assert.ok(html.includes('const practiceWords=levelWords.slice(0,60)'));
+  assert.ok(html.includes('const levelQuestions=questionLevels[lesson.l]'));
+});
