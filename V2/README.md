@@ -14,7 +14,7 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - AI Teacher clearly identifies that a live AI connection is not configured yet.
 
 ## Known limitations
-- Learning-zone prototypes are interactive but still need complete curriculum depth and assessment.
+- Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive assessment, and broader question banks.
 - Cloud sync, authentication, conflict-safe cross-device merge, and live AI Teacher are not implemented.
 - Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
 - Deployment to a public preview URL has not been completed.
@@ -24,7 +24,7 @@ Run from this directory:
 ```sh
 npm test
 ```
-The Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entry points, Levels 1–8 content counts, JavaScript syntax, V2 storage/cache isolation, PWA manifest, speech-score honesty, and backup merge behavior.
+The Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entry points, Levels 1–8 content counts and distinct reading/grammar prompts, JavaScript syntax, V2 storage/cache isolation, PWA manifest, speech-score honesty, grammar answer validity, XP/daily mission guards, and backup validation/merge behavior.
 
 ## Manual acceptance checklist
 1. Open `/V2/` on mobile and desktop widths.
