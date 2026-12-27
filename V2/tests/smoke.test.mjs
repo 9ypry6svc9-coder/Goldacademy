@@ -257,3 +257,16 @@ test('shared vocabulary visual dictionary is reused by lessons, review and visua
   const required = ['apple','banana','orange','carrot','dog','cat','rabbit','fish','car','bicycle','bus','plane','book','pencil','schoolbag','chair'];
   for (const word of required) assert.ok(html.includes(word+':{emoji:'), word+' has a stable visual entry');
 });
+
+
+test('Level 1–2 vocabulary has explicit entries in the shared visual dictionary', () => {
+  const dictionaryStart = html.indexOf('const vocabularyVisuals={');
+  const dictionaryEnd = html.indexOf('\\n};', dictionaryStart);
+  assert.ok(dictionaryStart >= 0 && dictionaryEnd > dictionaryStart);
+  const keys = new Set([...html.slice(dictionaryStart, dictionaryEnd).matchAll(/(?:^|,|\\n)\\s*['"]?([A-Za-z]+)['"]?:\\{emoji:/g)].map(match => match[1].toLowerCase()));
+  const normalize = word => word.toLowerCase().replace(/[^a-z]/g, '');
+  for (const declaration of ['const vocab=', 'const level2Vocab=']) {
+    const words = extractArray(html, declaration).flat().map(item => normalize(item.en));
+    for (const word of words) assert.ok(keys.has(word), declaration + ' visual missing for ' + word);
+  }
+});
