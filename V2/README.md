@@ -13,11 +13,11 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Lesson notes persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
 - Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
-- AI Teacher clearly identifies that a live AI connection is not configured yet.
+- AI Teacher Smart Tutor: interactive chat, level-aware coaching, common grammar corrections with Vietnamese explanations, vocabulary hints, quick prompts, optional speech input, and English text-to-speech. The current tutor is an on-device rule-based prototype; it does not claim to be a live LLM or cloud AI.
 
 ## Known limitations
 - Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive assessment, and broader question banks.
-- Cloud sync, authentication, conflict-safe cross-device merge, and live AI Teacher are not implemented.
+- Live LLM integration, adaptive long-context tutoring, reliable automated writing assessment, cloud sync, authentication, and conflict-safe cross-device merge are not implemented.
 - Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
 - Deployment to a public preview URL has not been completed.
 
