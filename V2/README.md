@@ -1,0 +1,37 @@
+# Gold English Academy V2
+
+V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `/V2`. The legacy root application is not modified.
+
+## Implemented foundation
+- Mobile-first responsive dashboard and 8 × 12 lesson navigation (96 lesson slots).
+- Interactive entry points for all ten learning zones.
+- Levels 1–8: all 96 lessons have authored content, each with five vocabulary items, a distinct reading passage, and a grammar check (480 vocabulary items total).
+- Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
+- XP, daily mission, streak, badges, and lesson completion.
+- Lesson notes persisted locally and included in JSON backup/restore.
+- V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
+- Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
+- AI Teacher clearly identifies that a live AI connection is not configured yet.
+
+## Known limitations
+- Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive assessment, and broader question banks.
+- Cloud sync, authentication, conflict-safe cross-device merge, and live AI Teacher are not implemented.
+- Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
+- Deployment to a public preview URL has not been completed.
+
+## Automated checks
+Run from this directory:
+```sh
+npm test
+```
+Node smoke tests verify the 8 × 12 curriculum structure, ten learning-zone entry points, Levels 1–8 content counts and distinct reading/grammar prompts, JavaScript syntax, V2 storage/cache isolation, PWA manifest, speech-score honesty, grammar answer validity, XP/daily mission guards, and backup validation/merge behavior. Playwright browser tests exercise mobile lesson completion and XP validation, reload persistence, lesson notes, JSON backup download, desktop navigation, and interactive learning-zone feedback. GitHub Actions installs Chromium and runs both suites.
+
+## Manual acceptance checklist
+1. Open `/V2/` on mobile and desktop widths.
+2. Select all 8 levels and open lessons.
+3. Complete a Level 1 lesson only after answering its grammar question correctly; reload and verify progress.
+4. Save lesson notes, reload, and verify they remain.
+5. Complete the daily mission once; confirm it cannot award XP again that day.
+6. Export JSON, import into a clean V2 test profile, and verify lesson progress and notes.
+7. Test Speaking Lab in a browser with and without speech-recognition support.
+8. Verify service worker scope/cache does not control or delete the legacy root app cache.
