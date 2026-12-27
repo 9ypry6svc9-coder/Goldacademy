@@ -239,3 +239,28 @@ test('lesson vocabulary, reading and grammar have tap-to-hear pronunciation cont
   await expect(page.locator('#moduleContent [data-speak]').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('three-lesson checkpoint milestones unlock only after their lessons are completed', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('goldEnglishAcademyV2', JSON.stringify({
+      version: 2, xp: 0, streak: 0, lastStudyDate: '',
+      completed: ['L1-01','L1-02'], daily: { date: '', done: false },
+      quest: { date: '', done: [] }, gameStats: { wins: 0, correct: 0 },
+      review: [], notes: {}, createdAt: new Date().toISOString()
+    }));
+  });
+  await page.goto('/');
+  await page.locator('#levelGrid .level').first().click();
+  await expect(page.locator('[data-open-checkpoint="3"]')).toBeDisabled();
+  await expect(page.locator('[data-open-checkpoint="6"]')).toBeDisabled();
+  await page.evaluate(() => {
+    const key='goldEnglishAcademyV2'; const d=JSON.parse(localStorage.getItem(key));
+    d.completed.push('L1-03'); localStorage.setItem(key,JSON.stringify(d));
+  });
+  await page.reload();
+  await page.locator('#levelGrid .level').first().click();
+  await expect(page.locator('[data-open-checkpoint="3"]')).toBeEnabled();
+  await expect(page.locator('[data-open-checkpoint="6"]')).toBeDisabled();
+  await page.locator('[data-open-checkpoint="3"]').click();
+  await expect(page.locator('#moduleContent h2')).toContainText('chặng 1');
+});
