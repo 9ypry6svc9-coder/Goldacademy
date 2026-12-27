@@ -212,3 +212,20 @@ test('visual vocabulary arcade offers picture, listening, spelling, odd-one-out 
   await expect(page.locator('#visualGame [data-memory]')).toHaveCount(8);
   expect(errors).toEqual([]);
 });
+
+
+test('lesson vocabulary, reading and grammar have tap-to-hear pronunciation controls', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('[data-lesson="0"]').click();
+  await expect(page.locator('#lessonContent .vocab [data-speak]')).toHaveCount(5);
+  await expect(page.locator('#lessonContent [data-speak]').filter({ hasText: 'Nghe cả đoạn văn' })).toBeVisible();
+  await expect(page.locator('#lessonContent [data-answer]').first()).toBeVisible();
+  await expect(page.locator('#lessonContent [data-speak]').filter({ hasText: 'Nghe câu hỏi' })).toBeVisible();
+  await expect(page.locator('#lessonContent [data-speak]').filter({ hasText: 'Nghe đáp án A' })).toBeVisible();
+  await page.locator('[data-skill="4"]').click();
+  await expect(page.locator('#moduleContent [data-speak]').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
