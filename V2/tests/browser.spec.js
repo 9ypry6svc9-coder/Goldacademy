@@ -73,7 +73,50 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     await expect(page.locator('#storyFeedback')).toContainText('Correct');
     await page.locator('#moduleBack').click();
     await page.locator('#featureGrid [data-module="3"]').click();
-    await page.locator('[data-grammar="1"]').click();
+    const grammarCard = page.locator('#moduleContent [data-correct-answer]');
+    const correctGrammarIndex = await grammarCard.getAttribute('data-correct-answer');
+    await grammarCard.locator('[data-grammar="' + correctGrammarIndex + '"]').click();
     await expect(page.locator('#grammarFeedback')).toContainText('Correct');
   });
+});
+
+test('all six lesson skill shortcuts open the matching learning zone with current lesson content', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Tiếp tục hành trình/ }).click();
+  const expected = [
+    ['0', 'Reading Room', 'Hello, New Friend'],
+    ['1', 'Listening Lab', 'Hello, New Friend'],
+    ['2', 'Speaking Lab', 'Hello, New Friend'],
+    ['7', 'Homework Center', 'Hello, New Friend'],
+    ['4', 'Word Quest', 'Hello, New Friend'],
+    ['3', 'Grammar Battle', 'Hello, New Friend']
+  ];
+  for (const [skill, title, lesson] of expected) {
+    await page.locator('[data-skill="' + skill + '"]').click();
+    await expect(page.locator('#moduleView')).toHaveClass(/active/);
+    await expect(page.locator('#moduleContent h2')).toContainText(title);
+    await expect(page.locator('#moduleContent')).toContainText(lesson);
+    await page.locator('#moduleBack').click();
+    await expect(page.locator('#homeView')).toHaveClass(/active/);
+    await page.getByRole('button', { name: /Tiếp tục hành trình/ }).click();
+  }
+});
+
+test('reading, listening and grammar zones use the selected lesson material', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#levelGrid .level').nth(1).click();
+  await page.locator('#lessonList .lesson').nth(2).click();
+  const lessonTitle = await page.locator('#lessonContent h2').textContent();
+  await page.locator('[data-skill="0"]').click();
+  await expect(page.locator('#moduleContent h2')).toContainText(lessonTitle.trim());
+  await expect(page.locator('#readingPassage')).toBeVisible();
+  await page.locator('#moduleBack').click();
+  await page.getByRole('button', { name: /Tiếp tục hành trình/ }).click();
+  await page.locator('[data-skill="1"]').click();
+  await expect(page.locator('#moduleListen')).toBeVisible();
+  await expect(page.locator('#moduleContent details')).toContainText(lessonTitle.trim());
+  await page.locator('#moduleBack').click();
+  await page.getByRole('button', { name: /Tiếp tục hành trình/ }).click();
+  await page.locator('[data-skill="3"]').click();
+  await expect(page.locator('#moduleContent [data-correct-answer]')).toBeVisible();
 });
