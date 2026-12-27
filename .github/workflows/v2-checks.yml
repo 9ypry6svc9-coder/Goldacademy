@@ -3,11 +3,13 @@ on:
   pull_request:
     paths:
       - 'V2/**'
+      - '.github/workflows/v2-checks.yml'
   push:
     branches:
       - 'v2/**'
     paths:
       - 'V2/**'
+      - '.github/workflows/v2-checks.yml'
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,5 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: V2/package.json
+      - run: npm install
+        working-directory: V2
       - run: npm test
+        working-directory: V2
+      - run: npx playwright install --with-deps chromium
+        working-directory: V2
+      - run: npm run test:e2e
         working-directory: V2
