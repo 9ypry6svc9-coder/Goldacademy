@@ -11,15 +11,15 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Lesson notes persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
 - Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
-- AI Teacher clearly identifies that a live AI connection is not configured yet.
+- AI Teacher includes an interactive chat UI and a Cloudflare Worker backend template; live service requires deployment and secret configuration.
 
 ## Known limitations
 - Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive assessment, and broader question banks.
-- Cloud sync, authentication, conflict-safe cross-device merge, and live AI Teacher are not implemented.
+- Cloud sync, authentication, and conflict-safe cross-device merge are not implemented. The AI Worker must be deployed separately and configured with secrets before live chat is available.
 - Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
-- Deployment to a public preview URL has not been completed.
+- GitHub Pages hosts the static app; the AI Worker is a separate Cloudflare deployment.
 
-## Automated checks
+## AI Teacher setup\n\n1. Deploy `worker/` as a Cloudflare Worker using `wrangler deploy` from that directory (install Wrangler first).\n2. Add `OPENAI_API_KEY` as a Worker secret: `npx wrangler secret put OPENAI_API_KEY`. Never place this key in `index.html` or commit it.\n3. Set Worker variable `ALLOWED_ORIGIN` to `https://9ypry6svc9-coder.github.io` (the origin only; no `/Goldacademy/V2/` path). Optionally set `OPENAI_MODEL` to a model enabled for the project; default is `gpt-4.1-mini`.\n4. Copy the deployed `https://...workers.dev` URL into the AI Teacher screen and tap **Lưu kết nối**. The app calls `/api/chat`.\n5. Keep API billing and usage limits enabled in the OpenAI project. The Worker validates input and never exposes the API key to the browser.\n\nThe Worker code is in `worker/worker.js`; `worker/wrangler.toml` is the Wrangler project config. The browser chat history is session-scoped and stored on the device only.\n\n## Automated checks
 Run from this directory:
 ```sh
 npm test
