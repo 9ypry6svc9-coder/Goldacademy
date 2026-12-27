@@ -245,3 +245,15 @@ test('learning zones provide expanded level-specific practice banks', () => {
   assert.ok(html.includes('const practiceWords=levelWords.slice(0,60)'));
   assert.ok(html.includes('const levelQuestions=questionLevels[lesson.l]'));
 });
+
+
+test('shared vocabulary visual dictionary is reused by lessons, review and visual games', () => {
+  assert.ok(html.includes('const vocabularyVisuals={'), 'one central visual dictionary exists');
+  assert.ok(html.includes('function visualForWord(word)'), 'stable normalized lookup exists');
+  assert.ok(html.includes('const visualVocabulary=Object.entries(vocabularyVisuals)'), 'visual games derive their picture bank from the shared dictionary');
+  assert.ok(html.includes('emoji=visualForWord(w.en).emoji'), 'Smart Review uses the shared lookup');
+  assert.ok(html.includes("visualForWord(w.en).emoji+'</span><b>'+w.en"), 'lesson vocabulary uses the shared lookup');
+  assert.ok(!html.includes('const pictureMap='), 'Smart Review does not maintain a duplicate map');
+  const required = ['apple','banana','orange','carrot','dog','cat','rabbit','fish','car','bicycle','bus','plane','book','pencil','schoolbag','chair'];
+  for (const word of required) assert.ok(html.includes(word+':{emoji:'), word+' has a stable visual entry');
+});
