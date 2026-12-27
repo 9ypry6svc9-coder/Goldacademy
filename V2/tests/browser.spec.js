@@ -122,3 +122,36 @@ test('reading, listening and grammar zones use the selected lesson material', as
   await page.locator('[data-skill="3"]').click();
   await expect(page.locator('#moduleContent [data-correct-answer]')).toBeVisible();
 });
+
+test('all primary navigation and practice controls have working outcomes', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-nav="review"]').click();
+  await expect(page.locator('#reviewView')).toHaveClass(/active/);
+  await expect(page.locator('#reviewContent [data-global-review]')).toHaveCount(60);
+  await page.locator('#reviewContent [data-global-review="0"]').click();
+  await expect(page.locator('#globalReviewMeaning0')).not.toContainText('Chạm để xem nghĩa');
+  await page.locator('[data-nav="profile"]').click();
+  await expect(page.locator('#badges')).toBeVisible();
+  await page.locator('[data-nav="home"]').click();
+  await page.locator('#featureGrid [data-module="2"]').click();
+  await page.locator('[data-speak-prompt="2"]').click();
+  await expect(page.locator('#speakingPromptStatus')).toContainText('Đề 3 đã chọn');
+  await expect(page.locator('#missionSpeechStart')).toBeVisible();
+  await page.locator('#moduleBack').click();
+  await page.locator('#featureGrid [data-module="7"]').click();
+  await page.locator('[data-writing-prompt="3"]').click();
+  await expect(page.locator('#writingDraft')).toContainText('Write your opinion');
+  await page.locator('#writingDraft').fill('I think learning English is useful because it connects people.');
+  await page.locator('#saveWritingDraft').click();
+  await expect(page.locator('#writingPromptStatus')).toContainText('Đã lưu bài viết');
+  await page.locator('#moduleBack').click();
+  await page.locator('#featureGrid [data-module="4"]').click();
+  await page.locator('[data-bank-word="0"]').click();
+  await expect(page.locator('#bankWordMeaning0')).not.toContainText('Chạm để xem nghĩa');
+  await page.locator('#moduleBack').click();
+  await page.locator('#featureGrid [data-module="3"]').click();
+  const grammarCard = page.locator('#moduleContent [data-correct-answer]');
+  const correct = await grammarCard.getAttribute('data-correct-answer');
+  await grammarCard.locator('[data-grammar="' + correct + '"]').click();
+  await expect(page.locator('#grammarFeedback')).toContainText('Correct');
+});
