@@ -187,35 +187,36 @@ app.innerHTML='<div class="community-hero"><span class="pill" style="background:
 
 
 let goldSupabase=null,goldUser=null;
+function goldDataScore(b){return (b?.done?.length||0)+(b?.words?.length||0)+(b?.reviewItems?.length||0)+(Number(b?.xp)||0)}
 function goldBackupCard(){
- try{
-  const b=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null");
-  if(!b)return "";
-  const current=(done?.length||0)+(words?.length||0)+(reviewItems?.length||0)+(Number(xp)||0);
-  const saved=(b.done?.length||0)+(b.words?.length||0)+(b.reviewItems?.length||0)+(Number(b.xp)||0);
-  if(saved<=current||saved===0)return "";
-  return '<div class="card" style="border:2px solid #e3b84e;background:#fff9e8"><b>🛟 Tìm thấy bản sao tiến độ cũ!</b><p class="muted">Bản sao lưu có '+(b.done?.length||0)+' bài, '+(b.words?.length||0)+' từ và '+(Number(b.xp)||0)+' XP. Có thể khôi phục về thiết bị này.</p><button class="btn gold" onclick="restoreGoldBackup()">Khôi phục tiến độ từ bản sao</button></div>';
- }catch(e){return "";}
+ let b=null;try{b=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null")}catch(e){}
+ const current={done,words,xp,streak,lastDay,reviewItems};
+ const backup=goldDataScore(b)>goldDataScore(current)?b:current;
+ return '<div class="card" style="border:1px solid #e3b84e;background:#fff9e8"><b>🛟 Bảo vệ dữ liệu học tập</b><p class="muted">Thiết bị này hiện có '+(current.done?.length||0)+' bài, '+(current.words?.length||0)+' từ và '+(Number(current.xp)||0)+' XP. Bản sao cục bộ: '+(b?'đã tìm thấy':'chưa có')+'.</p><div class="row"><button class="btn gold" onclick="exportGoldProgress()">⬇️ Tải bản sao lưu</button><button class="btn light" onclick="document.getElementById('goldImportFile').click()">⬆️ Nhập bản sao</button></div><input id="goldImportFile" type="file" accept="application/json,.json" style="display:none" onchange="importGoldProgress(this)"><p class="muted">Hãy tải bản sao lưu về Files/iCloud Drive định kỳ. Không xóa dữ liệu Safari/PWA.</p></div>';
+}
+function goldApplyProgress(b,merge=true){
+ if(!b||!Array.isArray(b.done)||!Array.isArray(b.words))throw new Error("Tệp sao lưu không đúng định dạng Gold Academy.");
+ const local={done,words,xp,streak,lastDay,reviewItems};
+ const union=(a,c,key)=>{const m=new Map();[...(Array.isArray(a)?a:[]),...(Array.isArray(c)?c:[])].forEach(v=>m.set(key(v),v));return [...m.values()]};
+ done=merge?[...new Set([...local.done,...b.done])].sort((a,c)=>a-c):b.done;
+ words=merge?union(local.words,b.words,v=>String(v)):b.words;
+ reviewItems=merge?union(local.reviewItems,b.reviewItems||[],v=>v?.term||JSON.stringify(v)):(b.reviewItems||[]);
+ xp=merge?Math.max(Number(local.xp)||0,Number(b.xp)||0):Number(b.xp)||0;
+ streak=merge?Math.max(Number(local.streak)||0,Number(b.streak)||0):Number(b.streak)||0;
+ lastDay=b.lastDay||local.lastDay||"";
+ localStorage.setItem("goldDone",JSON.stringify(done));localStorage.setItem("goldWords",JSON.stringify(words));localStorage.setItem("goldXP",String(xp));localStorage.setItem("goldStreak",String(streak));localStorage.setItem("goldLastDay",lastDay);localStorage.setItem("goldReview",JSON.stringify(reviewItems));goldSnapshot();stats();course();accountPanel();
+}
+function exportGoldProgress(){
+ const b={format:"gold-academy-progress-v1",done,words,xp,streak,lastDay,reviewItems,exportedAt:new Date().toISOString()};
+ const blob=new Blob([JSON.stringify(b,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="gold-academy-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function importGoldProgress(input){
+ const file=input.files?.[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{try{const b=JSON.parse(reader.result);if(b.format!=="gold-academy-progress-v1")throw new Error("Không nhận diện được bản sao Gold Academy.");if(!confirm("Nhập và gộp dữ liệu trong bản sao với dữ liệu hiện tại? Dữ liệu hiện tại không bị xóa."))return;goldApplyProgress(b,true);if(goldUser)goldSyncProgress();alert("Đã nhập và gộp dữ liệu thành công.");}catch(e){alert("Không nhập được: "+e.message);}finally{input.value="";}};reader.readAsText(file);
 }
 function restoreGoldBackup(){
- try{
-  const b=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null");
-  if(!b){alert("Không tìm thấy bản sao lưu trên thiết bị này.");return;}
-  if(!confirm("Khôi phục "+(b.done?.length||0)+" bài học, "+(b.words?.length||0)+" từ và "+(Number(b.xp)||0)+" XP?"))return;
-  done=Array.isArray(b.done)?b.done:[];
-  words=Array.isArray(b.words)?b.words:[];
-  xp=Number(b.xp)||0;streak=Number(b.streak)||0;lastDay=b.lastDay||"";
-  reviewItems=Array.isArray(b.reviewItems)?b.reviewItems:[];
-  localStorage.setItem("goldDone",JSON.stringify(done));
-  localStorage.setItem("goldWords",JSON.stringify(words));
-  localStorage.setItem("goldXP",String(xp));
-  localStorage.setItem("goldStreak",String(streak));
-  localStorage.setItem("goldLastDay",lastDay);
-  localStorage.setItem("goldReview",JSON.stringify(reviewItems));
-  stats();course();accountPanel();
-  if(goldUser)goldSyncProgress();
-  alert("Đã khôi phục bản sao tiến độ trên thiết bị này.");
- }catch(e){alert("Không thể khôi phục bản sao: "+e.message);}
+ try{const b=JSON.parse(localStorage.getItem("goldSafetyBackup")||"null");if(!b){alert("Không tìm thấy bản sao trên vùng lưu trữ hiện tại.");return;}if(!confirm("Gộp bản sao cục bộ vào tiến độ hiện tại?"))return;goldApplyProgress(b,true);if(goldUser)goldSyncProgress();alert("Đã gộp dữ liệu sao lưu.");}catch(e){alert("Không thể khôi phục: "+e.message);}
 }
 function accountPanel(){
  const el=document.getElementById("accountPanel");if(!el)return;
@@ -252,13 +253,14 @@ async function goldLoadProgress(){
   const {data,error}=await goldSupabase.from("student_progress").select("*").eq("user_id",goldUser.id).maybeSingle();
   if(error)throw error;
   if(data){
-   // Merge cloud with this device instead of blindly overwriting local progress.
-   // This prevents an empty/new cloud row from erasing older lessons and XP.
+   // Merge only non-empty cloud/local values; never let an empty new account overwrite richer local data.
    goldMergeProgress(data);
    await goldSyncProgress();
   }else{
+   const localScore=goldDataScore({done,words,xp,reviewItems});
    goldSnapshot();
-   await goldSyncProgress();
+   if(localScore>0){await goldSyncProgress();}
+   else{goldStatus("Tài khoản cloud chưa có tiến độ. Đệ chưa ghi dữ liệu rỗng lên cloud để tránh ghi đè bản học cũ.");}
   }
   stats();course();accountPanel();
  }catch(e){goldStatus("Đăng nhập được nhưng chưa tải được tiến độ: "+e.message);}
