@@ -250,3 +250,10 @@ test('backup import merges diagnostic and assessment history safely', () => {
   assert.ok(html.includes('Array.isArray(b.assessments)'));
   assert.ok(html.includes('Array.isArray(b.passedLevels)'));
 });
+
+
+test('AI Teacher receives the learner profile for adaptive coaching', () => {
+  assert.ok(html.includes('skills:skillProfile().map'));
+  assert.ok(html.includes('learnerProfile'));
+  assert.ok(html.includes('priority skills'));
+});
