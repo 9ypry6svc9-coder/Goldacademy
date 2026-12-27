@@ -216,3 +216,19 @@ test('every grammar question has valid choices and a correct answer index', () =
     }
   }
 });
+
+test('lesson completion and daily mission award XP only once', () => {
+  assert.ok(html.includes('if(selectedAnswer!==q.correct)'));
+  assert.ok(html.includes('if(!data.completed.includes(x.id))'));
+  assert.ok(html.includes('data.xp+=50'));
+  assert.ok(html.includes('data.daily.date===today()&&data.daily.done'));
+  assert.ok(html.includes('data.xp+=20'));
+});
+
+test('backup import rejects malformed XP, streak, and notes while filtering lesson IDs', () => {
+  assert.ok(html.includes('!Number.isFinite(b.xp)||b.xp<0'));
+  assert.ok(html.includes('!Number.isFinite(b.streak??0)'));
+  assert.ok(html.includes("!b.notes||typeof b.notes!=='object'||Array.isArray(b.notes)"));
+  assert.ok(html.includes("typeof x==='string'&&/^L[1-8]-(0[1-9]|1[0-2])$/.test(x)"));
+  assert.ok(html.includes('data.notes={...b.notes,...(data.notes||{})}'));
+});
