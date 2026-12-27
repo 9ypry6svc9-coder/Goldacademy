@@ -48,7 +48,7 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#exportBtn').click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/^gold-academy-v2-backup-.*\\.json$/);
+    expect(download.suggestedFilename()).toMatch(/^gold-academy-v2-backup-.*\.json$/);
     expect(pageErrors).toEqual([]);
   });
 
