@@ -177,8 +177,8 @@ function moduleContent(index){
  if(index===5) body+='<div class="activity"><h3>7-day mission calendar</h3>'+['Learn 10 new words','Listen to English for 10 minutes','Read one short passage','Speak for 2 minutes','Write 5 complete sentences','Review 20 vocabulary cards','Complete a mini grammar test'].map((p,i)=>'<div class="task"><b>Day '+(i+1)+'</b><p>'+p+'</p></div>').join('')+'</div>';
  if(index===6) body+='<div class="activity"><h3>Smart Review · 60-card review bank</h3><p>Ôn toàn bộ từ vựng của 12 bài trong cấp độ hiện tại.</p>'+wordDrill+'</div>'+grammarDrill;
  if(index===7) body+=homeworkDrill;
- box.innerHTML='<div class="eyebrow">GOLD LEARNING ZONE</div>
- const bindChoices=(selector,handler)=>box.querySelectorAll(selector).forEach(b=>b.addEventListener('click',()=>handler(b)));<h2>'+m[0]+' '+m[1]+'</h2><p class="muted">'+m[2]+'</p>'+body;
+ const bindChoices=(selector,handler)=>box.querySelectorAll(selector).forEach(b=>b.addEventListener('click',()=>handler(b)));
+ box.innerHTML='<div class="eyebrow">GOLD LEARNING ZONE</div><h2>'+m[0]+' '+m[1]+'</h2><p class="muted">'+m[2]+'</p>'+body;
 
  bindChoices('[data-bank-read]',b=>{const n=+b.dataset.bankRead,ok=+b.dataset.answerIndex===0;document.getElementById('bankReadFeedback'+n).textContent=ok?' ✓ Chính xác':' ✕ Chưa đúng, hãy thử lại.'});
  bindChoices('[data-bank-grammar]',b=>{const n=+b.dataset.bankGrammar,q=levelQuestions[n],ok=+b.dataset.choice===q.correct;document.getElementById('bankGrammarFeedback'+n).textContent=(ok?'✓ Chính xác. ':'✕ Chưa đúng. ')+q.why});
