@@ -261,7 +261,7 @@ test('shared vocabulary visual dictionary is reused by lessons, review and visua
 
 test('Level 1–2 vocabulary has explicit entries in the shared visual dictionary', () => {
   const dictionaryStart = html.indexOf('const vocabularyVisuals={');
-  const dictionaryEnd = html.indexOf('\\n};', dictionaryStart);
+  const dictionaryEnd = html.indexOf('};', dictionaryStart);
   assert.ok(dictionaryStart >= 0 && dictionaryEnd > dictionaryStart);
   const keys = new Set([...html.slice(dictionaryStart, dictionaryEnd).matchAll(/(?:^|,|\\n)\\s*['"]?([A-Za-z]+)['"]?:\\{emoji:/g)].map(match => match[1].toLowerCase()));
   const normalize = word => word.toLowerCase().replace(/[^a-z]/g, '');
