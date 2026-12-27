@@ -39,8 +39,8 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
 
 test('all ten learning zones are present and interactive entry points exist', () => {
   const modules = extractArray(html, 'const modules=');
-  assert.equal(modules.length, 10);
-  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode']) {
+  assert.equal(modules.length, 11);
+  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','Learning Path']) {
     assert.ok(modules.some(item => item[1] === name), name + ' exists');
   }
   assert.ok(html.includes('function openModule(index)'));
@@ -231,4 +231,22 @@ test('backup import rejects malformed XP, streak, and notes while filtering less
   assert.ok(html.includes("!b.notes||typeof b.notes!=='object'||Array.isArray(b.notes)"));
   assert.ok(html.includes("typeof x==='string'&&/^L[1-8]-(0[1-9]|1[0-2])$/.test(x)"));
   assert.ok(html.includes('data.notes={...b.notes,...(data.notes||{})}'));
+});
+
+
+test('adaptive Learning Path tracks six skills and builds a 12-question diagnostic', () => {
+  for (const skill of ['listening','reading','grammar','vocabulary','speaking','writing']) assert.ok(html.includes("key:'"+skill+"'"), skill+' skill exists');
+  assert.ok(html.includes('function skillProfile()'));
+  assert.ok(html.includes('function renderSkillOverview()'));
+  assert.ok(html.includes('data.skillChecks.push'));
+  assert.ok(html.includes('id="submitDiagnostic"'));
+  assert.ok(html.includes('id="learningRecommendations"'));
+  assert.ok(html.includes('self-rating'));
+  assert.ok(html.includes('data-go-module'));
+});
+
+test('backup import merges diagnostic and assessment history safely', () => {
+  assert.ok(html.includes('Array.isArray(b.skillChecks)'));
+  assert.ok(html.includes('Array.isArray(b.assessments)'));
+  assert.ok(html.includes('Array.isArray(b.passedLevels)'));
 });
