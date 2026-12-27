@@ -6,6 +6,7 @@ on:
       - '.github/workflows/v2-checks.yml'
   push:
     branches:
+      - main
       - 'v2/**'
     paths:
       - 'V2/**'
