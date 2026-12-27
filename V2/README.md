@@ -9,14 +9,15 @@ V2 is developed on the `v2/rebuild-foundation` branch and lives entirely under `
 - Lesson activity flow: warm-up, vocabulary, reading, listening, grammar, speaking/writing, reflection.
 - Lesson-specific Listening Lab reads the current lesson passage aloud with playback, pause/resume, stop, adjustable speed (0.75×–1.1×), and a hide/show transcript.
 - Level Assessment provides eight level-specific final exams with listening, reading, grammar, vocabulary, speaking, and writing sections; 100-point scoring; self-assessment rubrics for speaking/writing; printable candidate paper and teacher listening script; local result history and pass-gated level progression.
-- Adaptive six-skill learner profile combining the latest diagnostic and final-assessment scores; a 12-question diagnostic measures listening, reading, grammar, and vocabulary, while speaking/writing are explicitly self-rated. The planner recommends two priority skills and links directly to practice modules.\n- XP, daily mission, streak, badges, and lesson completion.
+- Adaptive six-skill learner profile combining the latest diagnostic and final-assessment scores; a 12-question diagnostic measures listening, reading, grammar, and vocabulary, while speaking/writing are explicitly self-rated. The planner recommends two priority skills and links directly to practice modules.
+- XP, daily mission, streak, badges, and lesson completion.
 - Lesson notes, diagnostic history, and assessment history persisted locally and included in JSON backup/restore.
 - V2-only localStorage namespace, PWA manifest, and service worker cache namespace.
 - Speaking uses browser speech-recognition feature detection when available; transcript only, no fabricated pronunciation score.
 - AI Teacher Smart Tutor: on-device practice mode plus an optional secure Cloudflare Worker proxy to the OpenAI Responses API; live chat, level-aware teaching instructions, Vietnamese grammar explanations, optional browser speech input, and text-to-speech. API keys stay server-side.
 
 ## Known limitations
-- Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive question banks, and broader activity design.
+- Learning-zone prototypes are interactive; several zones still need deeper activity design, adaptive question banks, and deeper activity design.
 - Production-grade authentication/global abuse prevention, adaptive long-context tutoring, reliable automated writing assessment, microphone-audio assessment, cloud sync, and conflict-safe cross-device merge are not implemented. Configure and deploy `V2/worker` separately before enabling live AI.
 - Browser automation and hands-on iPhone/desktop acceptance testing have not been completed.
 - Deployment to a public preview URL has not been completed.
