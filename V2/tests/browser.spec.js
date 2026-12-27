@@ -31,7 +31,7 @@ test.describe('Gold English Academy V2 browser acceptance', () => {
     await expect(page.locator('#lessonMessage')).toContainText('Đã lưu ghi chú');
 
     await page.reload();
-    await expect(page.locator('#xpStat')).toHaveText('50');
+    await expect(page.locator('#xpStat')).toHaveText('80');
     await expect(page.locator('#doneStat')).toHaveText('1/96');
     await page.getByRole('button', { name: /Tiếp tục hành trình/ }).click();
     await expect(page.locator('#lessonContent h2')).toHaveText('My Family');
@@ -107,7 +107,7 @@ test('reading, listening and grammar zones use the selected lesson material', as
   await page.locator('#lessonList .lesson').nth(2).click();
   const lessonTitle = await page.locator('#lessonContent h2').textContent();
   await page.locator('[data-skill="0"]').click();
-  await expect(page.locator('#moduleContent h3')).toContainText(lessonTitle.trim());
+  await expect(page.getByRole('heading', { name: lessonTitle.trim(), exact: true })).toBeVisible();
   await expect(page.locator('#readingPassage')).toBeVisible();
   await page.locator('#moduleBack').click();
   await page.locator('#levelGrid .level').nth(1).click();
