@@ -157,3 +157,18 @@ test('backup import validates data and merges completed lessons', () => {
   assert.ok(html.includes('new Set([...data.completed'));
   assert.ok(html.includes('gold-academy-v2-backup-'));
 });
+
+test('Level 6 has twelve authored vocabulary sets, readings, and grammar checks', () => {
+  const words = extractArray(html, 'const level6Vocab=');
+  const questions = extractArray(html, 'const level6Questions=');
+  const readings = extractArray(html, 'const level6Texts=');
+  assert.equal(words.length, 12);
+  assert.equal(questions.length, 12);
+  assert.equal(readings.length, 12);
+  assert.equal(new Set(readings).size, 12, 'Level 6 reading passages are distinct');
+  assert.equal(new Set(questions.map(item => item.q)).size, 12, 'Level 6 grammar prompts are distinct');
+  for (const set of words) assert.equal(set.length, 5, 'each Level 6 lesson has five vocabulary items');
+  assert.ok(html.includes('x.l===5?level6Vocab[x.n]'));
+  assert.ok(html.includes('x.l===5?level6Questions[x.n]'));
+  assert.ok(html.includes('x.l===5?level6Texts[x.n]'));
+});
