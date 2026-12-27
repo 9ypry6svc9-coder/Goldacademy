@@ -89,6 +89,21 @@ test('application JavaScript parses without syntax errors', () => {
   assert.ok(count > 0, 'inline application script exists');
 });
 
+test('Level 3 has twelve authored vocabulary sets, readings, and grammar checks', () => {
+  const words = extractArray(html, 'const level3Vocab=');
+  const questions = extractArray(html, 'const level3Questions=');
+  const readings = extractArray(html, 'const level3Texts=');
+  assert.equal(words.length, 12);
+  assert.equal(questions.length, 12);
+  assert.equal(readings.length, 12);
+  assert.equal(new Set(readings).size, 12, 'Level 3 reading passages are distinct');
+  assert.equal(new Set(questions.map(item => item.q)).size, 12, 'Level 3 grammar prompts are distinct');
+  for (const set of words) assert.equal(set.length, 5, 'each Level 3 lesson has five vocabulary items');
+  assert.ok(html.includes('x.l===2?level3Vocab[x.n]'));
+  assert.ok(html.includes('x.l===2?level3Questions[x.n]'));
+  assert.ok(html.includes('x.l===2?level3Texts[x.n]'));
+});
+
 test('V2 storage and service worker are isolated from legacy app', () => {
   assert.ok(html.includes('goldEnglishAcademyV2'));
   assert.ok(worker.includes('gold-academy-v2-'));
