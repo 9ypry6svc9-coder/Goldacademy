@@ -263,7 +263,7 @@ test('Level 1–2 vocabulary has explicit entries in the shared visual dictionar
   const dictionaryStart = html.indexOf('const vocabularyVisuals={');
   const dictionaryEnd = html.indexOf('};', dictionaryStart);
   assert.ok(dictionaryStart >= 0 && dictionaryEnd > dictionaryStart);
-  const keys = new Set([...html.slice(dictionaryStart, dictionaryEnd).matchAll(/([A-Za-z]+):\\{emoji:/g)].map(match => match[1].toLowerCase()));
+  const keys = new Set([...html.slice(dictionaryStart, dictionaryEnd).matchAll(/([A-Za-z]+):\{emoji:/g)].map(match => match[1].toLowerCase()));
   const normalize = word => word.toLowerCase().replace(/[^a-z]/g, '');
   for (const declaration of ['const vocab=', 'const level2Vocab=']) {
     const words = extractArray(html, declaration).flat().map(item => normalize(item.en));
