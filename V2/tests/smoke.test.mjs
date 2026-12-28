@@ -273,9 +273,9 @@ test('Level 1–2 vocabulary has explicit entries in the shared visual dictionar
 
 test('AI Learning Coach uses saved progress, checkpoint evidence, and level-specific practice', () => {
   assert.ok(html.includes("if(index===10) body="));
-  assert.ok(html.includes("id=\\\"coachSummary\\\""));
-  assert.ok(html.includes("id=\\\"coachPlan\\\""));
-  assert.ok(html.includes("id=\\\"coachQuiz\\\""));
+  assert.ok(html.includes('id="coachSummary"'));
+  assert.ok(html.includes('id="coachPlan"'));
+  assert.ok(html.includes('id="coachQuiz"'));
   assert.ok(html.includes("goldEnglishAcademyV2AiEndpoint"));
   assert.ok(html.includes("checkpointAverage:average"));
   assert.ok(html.includes("Lượt luyện này không tự cộng điểm kiểm tra."));
