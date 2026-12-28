@@ -37,10 +37,10 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
   assert.equal(topics.flat().length, 96);
 });
 
-test('all ten learning zones are present and interactive entry points exist', () => {
+test('all eleven learning zones are present and interactive entry points exist', () => {
   const modules = extractArray(html, 'const modules=');
-  assert.equal(modules.length, 10);
-  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode']) {
+  assert.equal(modules.length, 11);
+  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','AI Learning Coach']) {
     assert.ok(modules.some(item => item[1] === name), name + ' exists');
   }
   assert.ok(html.includes('function openModule(index)'));
@@ -269,4 +269,14 @@ test('Level 1–2 vocabulary has explicit entries in the shared visual dictionar
     const words = extractArray(html, declaration).flat().map(item => normalize(item.en));
     for (const word of words) assert.ok(keys.has(word), declaration + ' visual missing for ' + word);
   }
+});
+
+test('AI Learning Coach uses saved progress, checkpoint evidence, and level-specific practice', () => {
+  assert.ok(html.includes("if(index===10) body="));
+  assert.ok(html.includes("id=\\\"coachSummary\\\""));
+  assert.ok(html.includes("id=\\\"coachPlan\\\""));
+  assert.ok(html.includes("id=\\\"coachQuiz\\\""));
+  assert.ok(html.includes("goldEnglishAcademyV2AiEndpoint"));
+  assert.ok(html.includes("checkpointAverage:average"));
+  assert.ok(html.includes("Lượt luyện này không tự cộng điểm kiểm tra."));
 });
