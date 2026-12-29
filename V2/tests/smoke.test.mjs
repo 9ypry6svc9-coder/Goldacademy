@@ -37,10 +37,10 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
   assert.equal(topics.flat().length, 96);
 });
 
-test('all eleven learning zones are present and interactive entry points exist', () => {
+test('all twelve learning zones are present and interactive entry points exist', () => {
   const modules = extractArray(html, 'const modules=');
-  assert.equal(modules.length, 11);
-  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','AI Learning Coach']) {
+  assert.equal(modules.length, 12);
+  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','AI Learning Coach','AI Writing & Speaking']) {
     assert.ok(modules.some(item => item[1] === name), name + ' exists');
   }
   assert.ok(html.includes('function openModule(index)'));
@@ -279,4 +279,14 @@ test('AI Learning Coach uses saved progress, checkpoint evidence, and level-spec
   assert.ok(html.includes("goldEnglishAcademyV2AiEndpoint"));
   assert.ok(html.includes("checkpointAverage:average"));
   assert.ok(html.includes("Lượt luyện này không tự cộng điểm kiểm tra."));
+});
+
+
+test('AI Writing and Speaking assessment is Vietnamese-first and keeps honest transcript limitations', () => {
+  assert.ok(html.includes("if(index===11) body="));
+  assert.ok(html.includes('id="writingAssessmentText"'));
+  assert.ok(html.includes('id="speakingAssessmentText"'));
+  assert.ok(html.includes('data.aiAssessments=history.slice(-30)'));
+  assert.ok(html.includes('Không chấm phát âm hay ngữ điệu thực tế từ văn bản.'));
+  assert.ok(html.includes('Trả lời hoàn toàn bằng tiếng Việt.'));
 });
