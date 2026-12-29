@@ -39,8 +39,8 @@ test('curriculum contains exactly 8 levels and 12 lessons per level', () => {
 
 test('all twelve learning zones are present and interactive entry points exist', () => {
   const modules = extractArray(html, 'const modules=');
-  assert.equal(modules.length, 12);
-  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','AI Learning Coach','AI Writing & Speaking']) {
+  assert.equal(modules.length, 13);
+  for (const name of ['Reading Room','Listening Lab','Speaking Lab','Grammar Battle','Word Quest','Daily Mission','Smart Review','Homework Center','AI Teacher','Story Mode','AI Learning Coach','AI Writing & Speaking','Error Clinic']) {
     assert.ok(modules.some(item => item[1] === name), name + ' exists');
   }
   assert.ok(html.includes('function openModule(index)'));
@@ -219,6 +219,9 @@ test('every grammar question has valid choices and a correct answer index', () =
 
 test('lesson completion and daily mission award XP only once', () => {
   assert.ok(html.includes('if(selectedAnswer!==q.correct)'));
+  assert.ok(html.includes('grammarErrorLog.push'));
+  assert.ok(html.includes('data.remedialProgress[item.question]'));
+  assert.ok(html.includes('if(index===12) body='));
   assert.ok(html.includes('if(!data.completed.includes(x.id))'));
   assert.ok(html.includes('data.xp+=50'));
   assert.ok(html.includes('data.daily.date===today()&&data.daily.done'));
