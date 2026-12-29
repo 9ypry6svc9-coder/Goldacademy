@@ -221,6 +221,11 @@ test('lesson completion and daily mission award XP only once', () => {
   assert.ok(html.includes('if(selectedAnswer!==q.correct)'));
   assert.ok(html.includes('grammarErrorLog.push'));
   assert.ok(html.includes('data.remedialProgress[item.question]'));
+  assert.ok(html.includes('function classifyGrammarTopic(q)'));
+  assert.ok(html.includes("id:'present-perfect'"));
+  assert.ok(html.includes("id:'conditional'"));
+  assert.ok(html.includes('topic:classifyGrammarTopic(q)'));
+  assert.ok(html.includes('topicsMap.get(key)'));
   assert.ok(html.includes('if(index===12) body='));
   assert.ok(html.includes('if(!data.completed.includes(x.id))'));
   assert.ok(html.includes('data.xp+=50'));
